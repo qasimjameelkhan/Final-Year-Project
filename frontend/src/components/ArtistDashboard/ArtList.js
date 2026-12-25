@@ -3,6 +3,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { listArts, deleteArt } from "../../actions/artActions";
 import { toast } from "react-toastify";
 import EditArtPopup from "./EditArtPopup";
+import ArtStatusPanel from "./ArtStatusPanel";
+
+const STATUS_LABELS = {
+  DRAFT: "CHECKING",
+  UNDER_REVIEW: "IN REVIEW",
+};
 
 const ArtList = () => {
   const dispatch = useDispatch();
@@ -33,9 +39,17 @@ const ArtList = () => {
       case "DRAFT":
         return "status-draft";
       case "PUBLISHED":
+      case "LIVE":
         return "status-published";
       case "SOLD":
         return "status-sold";
+      case "UNDER_REVIEW":
+        return "status-review";
+      case "DISPUTED":
+        return "status-disputed";
+      case "REJECTED":
+      case "REMOVED":
+        return "status-rejected";
       default:
         return "status-default";
     }
@@ -57,7 +71,7 @@ const ArtList = () => {
               <div className="art-image-container">
                 <img src={art.imageUrl} alt={art.title} className="art-image" />
                 <div className={`status-badge ${getStatusColor(art.status)}`}>
-                  {art.status}
+                  {STATUS_LABELS[art.status] || art.status}
                 </div>
               </div>
               <div className="art-details">
@@ -67,7 +81,8 @@ const ArtList = () => {
                   <span className="art-category">{art.category}</span>
                   <span className="art-price">${art.price}</span>
                 </div>
-                {art.status !== "SOLD" && (
+                <ArtStatusPanel art={art} onChanged={() => dispatch(listArts())} />
+                {!["SOLD", "DISPUTED", "REMOVED"].includes(art.status) && (
                   <div className="art-actions">
                     <button
                       onClick={() => setEditingArt(art)}
@@ -124,27 +139,27 @@ const ArtList = () => {
         }
 
         h2 {
-          color: #333;
+          color: var(--ink);
           font-size: 2rem;
           margin-bottom: 0.5rem;
         }
 
         .subtitle {
-          color: #666;
+          color: var(--ink-soft);
           margin-bottom: 2rem;
         }
 
         .loading {
           text-align: center;
           padding: 2rem;
-          color: #666;
+          color: var(--ink-soft);
         }
 
         .error {
-          color: #dc2626;
+          color: var(--danger);
           padding: 1rem;
-          background: #fee2e2;
-          border-radius: 0.5rem;
+          background: var(--danger-soft);
+          border-radius: var(--r-control);
           margin: 1rem 0;
         }
 
@@ -155,10 +170,10 @@ const ArtList = () => {
         }
 
         .art-card {
-          background: white;
-          border-radius: 0.5rem;
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-control);
           overflow: hidden;
-          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--shadow-soft);
           transition: transform 0.3s;
         }
 
@@ -196,15 +211,27 @@ const ArtList = () => {
         }
 
         .status-published {
-          background-color: #059669;
+          background-color: var(--success);
+        }
+
+        .status-review {
+          background-color: var(--warn);
+        }
+
+        .status-disputed {
+          background-color: #ea580c;
+        }
+
+        .status-rejected {
+          background-color: var(--danger);
         }
 
         .status-sold {
-          background-color: #dc2626;
+          background-color: var(--danger);
         }
 
         .status-default {
-          background-color: #4b5563;
+          background-color: var(--ink-soft);
         }
 
         .art-details {
@@ -214,12 +241,12 @@ const ArtList = () => {
         .art-title {
           font-size: 1.25rem;
           font-weight: 600;
-          color: #333;
+          color: var(--ink);
           margin-bottom: 0.5rem;
         }
 
         .art-description {
-          color: #666;
+          color: var(--ink-soft);
           margin-bottom: 1rem;
           display: -webkit-box;
           -webkit-line-clamp: 2;
@@ -234,12 +261,12 @@ const ArtList = () => {
         }
 
         .art-category {
-          color: #4a90e2;
+          color: var(--accent);
           font-weight: 500;
         }
 
         .art-price {
-          color: #333;
+          color: var(--ink);
           font-weight: 600;
         }
 
@@ -251,30 +278,30 @@ const ArtList = () => {
         .edit-btn,
         .delete-btn {
           padding: 0.5rem 1rem;
-          border-radius: 0.375rem;
+          border-radius: 10px;
           font-weight: 500;
           cursor: pointer;
           transition: all 0.3s;
         }
 
         .edit-btn {
-          background: #4a90e2;
+          background: var(--prism);
           color: white;
           border: none;
         }
 
         .edit-btn:hover {
-          background: #357abd;
+          background: var(--accent-deep);
         }
 
         .delete-btn {
-          background: #fee2e2;
-          color: #dc2626;
-          border: 1px solid #fecaca;
+          background: var(--danger-soft);
+          color: var(--danger);
+          border: 1px solid var(--danger);
         }
 
         .delete-btn:hover {
-          background: #fecaca;
+          background: var(--danger-soft);
         }
 
         .delete-confirmation-overlay {
@@ -283,7 +310,7 @@ const ArtList = () => {
           left: 0;
           right: 0;
           bottom: 0;
-          background: rgba(0, 0, 0, 0.5);
+          background: rgba(23, 25, 51, 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
           display: flex;
           justify-content: center;
           align-items: center;
@@ -291,9 +318,9 @@ const ArtList = () => {
         }
 
         .delete-confirmation {
-          background: white;
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
           padding: 2rem;
-          border-radius: 8px;
+          border-radius: var(--r-control);
           max-width: 400px;
           width: 90%;
           text-align: center;
@@ -301,11 +328,11 @@ const ArtList = () => {
 
         .delete-confirmation h3 {
           margin: 0 0 1rem;
-          color: #333;
+          color: var(--ink);
         }
 
         .delete-confirmation p {
-          color: #666;
+          color: var(--ink-soft);
           margin-bottom: 1.5rem;
         }
 
@@ -318,29 +345,29 @@ const ArtList = () => {
         .cancel-btn,
         .confirm-btn {
           padding: 0.5rem 1.5rem;
-          border-radius: 4px;
+          border-radius: 10px;
           font-weight: 500;
           cursor: pointer;
         }
 
         .cancel-btn {
-          background: #f3f4f6;
-          color: #333;
-          border: 1px solid #ddd;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          color: var(--ink);
+          border: 1px solid var(--line);
         }
 
         .confirm-btn {
-          background: #dc2626;
+          background: var(--danger);
           color: white;
           border: none;
         }
 
         .cancel-btn:hover {
-          background: #e5e7eb;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
 
         .confirm-btn:hover {
-          background: #b91c1c;
+          background: var(--danger);
         }
       `}</style>
     </div>

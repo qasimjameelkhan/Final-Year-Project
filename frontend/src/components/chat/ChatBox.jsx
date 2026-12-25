@@ -252,7 +252,7 @@ const ChatBox = () => {
 
   return (
     <div className="px-4 flex flex-col justify-between h-[80vh] w-full">
-      <div className=" bg-white h-12 flex flex-row items-center justify-between w-full bg-white p-2 rounded-md">
+      <div className=" glass h-12 flex flex-row items-center justify-between w-full bg-white p-2 rounded-md">
         <div className="flex flex-row items-center gap-3">
           <PiUserCircleLight size={34} />
 
@@ -307,7 +307,7 @@ const ChatBox = () => {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="flex flex-row px-4 py-2 border-1 rounded-md w-full justify-between border-gray-300 bg-white">
+      <div className="flex flex-row px-4 py-2 border-1 rounded-md w-full justify-between border-gray-300 glass">
         <input
           placeholder="Type your message..."
           className="outline-none border-none w-10/12 bg-transparent"

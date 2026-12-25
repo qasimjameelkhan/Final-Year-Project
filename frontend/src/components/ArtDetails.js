@@ -3,11 +3,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { getPublicArtDetails } from "../actions/artActions";
 import { Recommendation } from "./Recommendation";
+import BlockchainCertificate from "./BlockchainCertificate";
+import ArtistBadge from "./ArtistBadge";
 
 const ArtDetails = () => {
   const dispatch = useDispatch();
   const { id } = useParams();
   const { publicArt, loading, error } = useSelector((state) => state.art);
+  const { user } = useSelector((state) => state.user);
 
   useEffect(() => {
     dispatch(getPublicArtDetails(id));
@@ -108,7 +111,14 @@ const ArtDetails = () => {
                 className="artist-avatar"
               />
               <div className="artist-info">
-                <h3 className="artist-name">{publicArt.user?.name}</h3>
+                <h3 className="artist-name">
+                  {publicArt.user?.username}{" "}
+                  <ArtistBadge
+                    level={publicArt.user?.trustLevel}
+                    instagram={publicArt.user?.instagramUsername}
+                    score={publicArt.user?.trustScore}
+                  />
+                </h3>
                 <p className="artist-bio">
                   {publicArt.user?.bio || "No bio available"}
                 </p>
@@ -119,6 +129,22 @@ const ArtDetails = () => {
               </div>
             </div>
           </div>
+
+          {publicArt.status === "DISPUTED" && (
+            <div className="disputed-banner">
+              ⚠ This listing is paused while an authorship claim is reviewed. It can't be bought
+              right now.
+            </div>
+          )}
+
+          <BlockchainCertificate artId={publicArt.id} />
+
+          {publicArt.status !== "DISPUTED" && user?.userid !== publicArt.userId && (
+            <p className="report-link">
+              Is this your artwork?{" "}
+              <Link to={`/claim/${publicArt.id}`}>Report stolen artwork</Link>
+            </p>
+          )}
 
           {publicArt.status === "PUBLISHED" && (
             <button className="purchase-button">Purchase Artwork</button>
@@ -131,7 +157,27 @@ const ArtDetails = () => {
       </div>
 
       <style jsx>{`
-        .art-details-container {
+        .disputed-banner {
+          margin-top: 1.5rem;
+          padding: 0.75rem 1rem;
+          background: var(--warn-soft);
+          color: var(--warn-ink);
+          border-radius: var(--r-control);
+          font-size: 0.9rem;
+        }
+
+        .report-link {
+          margin-top: 1rem;
+          font-size: 0.85rem;
+          color: var(--ink-soft);
+        }
+
+        .report-link a {
+          color: var(--danger);
+          text-decoration: underline;
+        }
+
+                .art-details-container {
           max-width: 1200px;
           margin: 0 auto;
           padding: 2rem;
@@ -150,8 +196,8 @@ const ArtDetails = () => {
         .art-image {
           width: 100%;
           height: auto;
-          border-radius: 8px;
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          border-radius: var(--r-control);
+          box-shadow: var(--shadow-soft);
         }
 
         .art-status {
@@ -169,15 +215,15 @@ const ArtDetails = () => {
         }
 
         .status-badge.draft {
-          background-color: #6b7280;
+          background-color: var(--ink-soft);
         }
 
         .status-badge.published {
-          background-color: #10b981;
+          background-color: var(--success);
         }
 
         .status-badge.sold {
-          background-color: #ef4444;
+          background-color: var(--danger);
         }
 
         .art-info-section {
@@ -186,12 +232,12 @@ const ArtDetails = () => {
 
         .art-title {
           font-size: 2rem;
-          color: #333;
+          color: var(--ink);
           margin-bottom: 1rem;
         }
 
         .art-description {
-          color: #666;
+          color: var(--ink-soft);
           line-height: 1.6;
           margin-bottom: 2rem;
         }
@@ -202,8 +248,8 @@ const ArtDetails = () => {
           gap: 1rem;
           margin-bottom: 2rem;
           padding: 1rem;
-          background: #f9fafb;
-          border-radius: 8px;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-control);
         }
 
         .meta-item {
@@ -213,24 +259,24 @@ const ArtDetails = () => {
 
         .meta-label {
           font-size: 0.875rem;
-          color: #6b7280;
+          color: var(--ink-soft);
         }
 
         .meta-value {
           font-size: 1rem;
-          color: #333;
+          color: var(--ink);
           font-weight: 500;
         }
 
         .artist-section {
           margin-top: 2rem;
           padding-top: 2rem;
-          border-top: 1px solid #e5e7eb;
+          border-top: 1px solid var(--line);
         }
 
         .section-title {
           font-size: 1.5rem;
-          color: #333;
+          color: var(--ink);
           margin-bottom: 1rem;
         }
 
@@ -238,8 +284,8 @@ const ArtDetails = () => {
           display: flex;
           gap: 1rem;
           padding: 1rem;
-          background: #f9fafb;
-          border-radius: 8px;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-control);
         }
 
         .artist-avatar {
@@ -255,19 +301,19 @@ const ArtDetails = () => {
 
         .artist-name {
           font-size: 1.25rem;
-          color: #333;
+          color: var(--ink);
           margin-bottom: 0.5rem;
         }
 
         .artist-bio {
-          color: #666;
+          color: var(--ink-soft);
           margin-bottom: 0.5rem;
         }
 
         .artist-contact {
           display: flex;
           gap: 0.5rem;
-          color: #666;
+          color: var(--ink-soft);
         }
 
         .contact-label {
@@ -277,10 +323,10 @@ const ArtDetails = () => {
         .purchase-button {
           width: 100%;
           padding: 1rem;
-          background: #10b981;
+          background: var(--success);
           color: white;
           border: none;
-          border-radius: 8px;
+          border-radius: var(--r-control);
           font-size: 1rem;
           font-weight: 500;
           cursor: pointer;
@@ -289,7 +335,7 @@ const ArtDetails = () => {
         }
 
         .purchase-button:hover {
-          background: #059669;
+          background: var(--success);
         }
 
         .loading-container {
@@ -304,7 +350,7 @@ const ArtDetails = () => {
           width: 40px;
           height: 40px;
           border: 4px solid #f3f3f3;
-          border-top: 4px solid #3498db;
+          border-top: 4px solid var(--accent);
           border-radius: 50%;
           animation: spin 1s linear infinite;
           margin-bottom: 1rem;
@@ -322,9 +368,9 @@ const ArtDetails = () => {
         .error-container {
           text-align: center;
           padding: 2rem;
-          color: #dc2626;
-          background: #fee2e2;
-          border-radius: 8px;
+          color: var(--danger);
+          background: var(--danger-soft);
+          border-radius: var(--r-control);
           margin: 2rem auto;
           max-width: 600px;
         }
@@ -332,7 +378,7 @@ const ArtDetails = () => {
         .not-found-container {
           text-align: center;
           padding: 2rem;
-          color: #666;
+          color: var(--ink-soft);
         }
 
         @media (max-width: 768px) {

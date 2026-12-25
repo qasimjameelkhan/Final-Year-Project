@@ -17,8 +17,9 @@ const getAllTransactions = catchAsyncError(async (req, res, next) => {
 
     const transactions = await prisma.transaction.findMany({
       where: {
+        // skip wallet top-ups (money moved from a wallet to itself)
         NOT: {
-          from_account: prisma.transaction.fields.to_account,
+          from_account: { equals: prisma.transaction.fields.to_account },
         },
       },
       include: {

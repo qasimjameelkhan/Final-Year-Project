@@ -1,5 +1,15 @@
 node_modules
 # Keep environment variables out of version control
+.env
 
 ./python/venv
 *venv
+
+# Local blockchain data (Ganache)
+chaindata/
+
+# Files uploaded while the app runs (artworks, portfolios, proof, check images).
+# Files already in the repo stay; new uploads from testing are not pushed.
+Arts/*
+Files/*
+Images/*

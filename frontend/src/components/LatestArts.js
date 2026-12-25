@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { listPublicArts } from "../actions/artActions";
-import { Link } from "react-router-dom";
+import ArtTile from "./ArtTile";
 
 const LatestArts = () => {
   const dispatch = useDispatch();
@@ -13,36 +13,6 @@ const LatestArts = () => {
 
   // Get the latest 20 arts
   const latestArts = publicArts.slice(0, 20);
-
-  const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  };
-
-  const getStatusBadge = (status) => {
-    const statusConfig = {
-      DRAFT: { text: "Draft", className: "status-draft" },
-      PUBLISHED: { text: "Available", className: "status-published" },
-      SOLD: { text: "Sold", className: "status-sold" },
-    };
-
-    const config = statusConfig[status] || {
-      text: status,
-      className: "status-default",
-    };
-    return (
-      <span className={`status-badge ${config.className}`}>{config.text}</span>
-    );
-  };
-
-  const handleAddToCart = (art) => {
-    // Will implement cart functionality later
-    console.log("Added to cart:", art);
-  };
 
   if (loading) {
     return (
@@ -66,29 +36,7 @@ const LatestArts = () => {
       <h2 className="section-title">Latest Artworks</h2>
       <div className="arts-grid">
         {latestArts.map((art) => (
-          <Link to={`/art/${art.id}`} key={art.id} className="art-card">
-            <div className="art-image-container">
-              <img src={art.imageUrl} alt={art.title} className="art-image" />
-              {getStatusBadge(art.status)}
-              <div className="art-overlay">
-                <div className="art-info">
-                  <h3 className="art-title">{art.title}</h3>
-                  <div className="artist-info">
-                    <img
-                      src={art.user?.profileImage || "/default-avatar.png"}
-                      alt={art.user?.username}
-                      className="artist-avatar"
-                    />
-                    <span className="artist-name">{art.user?.username}</span>
-                  </div>
-                  <div className="art-meta">
-                    <p className="art-date">{formatDate(art.createdAt)}</p>
-                    <p className="art-price">${art.price}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Link>
+          <ArtTile key={art.id} art={art} />
         ))}
       </div>
 
@@ -101,7 +49,7 @@ const LatestArts = () => {
 
         .section-title {
           font-size: 2rem;
-          color: #333;
+          color: var(--ink);
           margin-bottom: 2rem;
           text-align: center;
         }
@@ -126,9 +74,9 @@ const LatestArts = () => {
         .art-image-container {
           position: relative;
           padding-top: 100%;
-          border-radius: 8px;
+          border-radius: var(--r-control);
           overflow: hidden;
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--shadow-soft);
         }
 
         .art-image {
@@ -147,7 +95,7 @@ const LatestArts = () => {
           left: 0;
           right: 0;
           bottom: 0;
-          background: rgba(0, 0, 0, 0.5);
+          background: rgba(23, 25, 51, 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
           opacity: 0;
           transition: opacity 0.3s ease;
           display: flex;
@@ -219,19 +167,19 @@ const LatestArts = () => {
         }
 
         .status-draft {
-          background-color: #6b7280;
+          background-color: var(--ink-soft);
         }
 
         .status-published {
-          background-color: #10b981;
+          background-color: var(--success);
         }
 
         .status-sold {
-          background-color: #ef4444;
+          background-color: var(--danger);
         }
 
         .status-default {
-          background-color: #4b5563;
+          background-color: var(--ink-soft);
         }
 
         .loading-container {
@@ -246,7 +194,7 @@ const LatestArts = () => {
           width: 40px;
           height: 40px;
           border: 4px solid #f3f3f3;
-          border-top: 4px solid #3498db;
+          border-top: 4px solid var(--accent);
           border-radius: 50%;
           animation: spin 1s linear infinite;
           margin-bottom: 1rem;
@@ -264,9 +212,9 @@ const LatestArts = () => {
         .error-container {
           text-align: center;
           padding: 2rem;
-          color: #dc2626;
-          background: #fee2e2;
-          border-radius: 8px;
+          color: var(--danger);
+          background: var(--danger-soft);
+          border-radius: var(--r-control);
           margin: 2rem auto;
           max-width: 600px;
         }
@@ -274,10 +222,10 @@ const LatestArts = () => {
         .add-to-cart-button {
           width: 100%;
           padding: 0.75rem;
-          background: #4f46e5;
+          background: var(--prism);
           color: white;
           border: none;
-          border-radius: 8px;
+          border-radius: var(--r-control);
           font-weight: 500;
           cursor: pointer;
           transition: all 0.3s ease;
@@ -285,7 +233,7 @@ const LatestArts = () => {
         }
 
         .add-to-cart-button:hover {
-          background: #4338ca;
+          background: var(--accent-deep);
           transform: translateY(-2px);
         }
 

@@ -1,0 +1,502 @@
+{
+  "contractName": "ArtRegistry",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "artistRef",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "registeredAt",
+          "type": "uint64"
+        }
+      ],
+      "name": "AlreadyRegistered",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "ArtworkLocked",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidInput",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotAdmin",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "NotRegistered",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "oldAdmin",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newAdmin",
+          "type": "address"
+        }
+      ],
+      "name": "AdminChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint32",
+          "name": "artId",
+          "type": "uint32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "artistRef",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "perceptualHash",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "timestamp",
+          "type": "uint64"
+        }
+      ],
+      "name": "ArtworkRegistered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "reason",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "timestamp",
+          "type": "uint64"
+        }
+      ],
+      "name": "ArtworkRevoked",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "fromRef",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "toRef",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "timestamp",
+          "type": "uint64"
+        }
+      ],
+      "name": "ArtworkSold",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "oldArtistRef",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "newArtistRef",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "timestamp",
+          "type": "uint64"
+        }
+      ],
+      "name": "AuthorshipCorrected",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "disputed",
+          "type": "bool"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "timestamp",
+          "type": "uint64"
+        }
+      ],
+      "name": "DisputeFlagged",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "admin",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newAdmin",
+          "type": "address"
+        }
+      ],
+      "name": "changeAdmin",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bool",
+          "name": "disputed",
+          "type": "bool"
+        }
+      ],
+      "name": "flagDisputed",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getArtwork",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "exists",
+          "type": "bool"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "artistRef",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "currentOwnerRef",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "perceptualHash",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "registeredAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "artId",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "saleCount",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bool",
+              "name": "disputed",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "revoked",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint32",
+              "name": "corrections",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "correctedAt",
+              "type": "uint64"
+            }
+          ],
+          "internalType": "struct ArtRegistry.Artwork",
+          "name": "artwork",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getSales",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "fromRef",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "toRef",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "timestamp",
+              "type": "uint64"
+            }
+          ],
+          "internalType": "struct ArtRegistry.Sale[]",
+          "name": "",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint32",
+          "name": "",
+          "type": "uint32"
+        }
+      ],
+      "name": "latestHashForArt",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "newArtistRef",
+          "type": "bytes32"
+        }
+      ],
+      "name": "reassignAuthor",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "buyerRef",
+          "type": "bytes32"
+        }
+      ],
+      "name": "recordSale",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "perceptualHash",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint32",
+          "name": "artId",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "artistRef",
+          "type": "bytes32"
+        }
+      ],
+      "name": "registerArtwork",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fileHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "reason",
+          "type": "string"
+        }
+      ],
+      "name": "revokeArtwork",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalArtworks",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x608060405234801561001057600080fd5b50600080546001600160a01b03191633179055610f57806100326000396000f3fe608060405234801561001057600080fd5b50600436106100a95760003560e01c80638f283970116100715780638f28397014610247578063a8ba29b31461025a578063e4a233e11461027a578063f851a44014610283578063f937a8cb146102ae578063fcabfb58146102c157600080fd5b806315089e4c146100ae5780632824dbb9146101de578063284661c3146101f3578063698beefb1461020657806387ea840714610219575b600080fd5b6101c76100bc366004610bc2565b6040805161014081018252600080825260208201819052918101829052606081018290526080810182905260a0810182905260c0810182905260e0810182905261010081018290526101208101829052505060009081526001602081815260409283902083516101408101855281548152928101549183019190915260028101546001600160401b0380821694840194909452600160401b810484166060840181905263ffffffff600160801b830481166080860152600160a01b8304811660a086015260ff600160c01b84048116151560c0870152600160c81b840416151560e0860152600160d01b90920490911661010084015260039091015490921661012082015290151591565b6040516101d5929190610bdb565b60405180910390f35b6101f16101ec366004610ca7565b6102d4565b005b6101f1610201366004610d22565b610367565b6101f1610214366004610d22565b610545565b610239610227366004610d58565b60036020526000908152604090205481565b6040519081526020016101d5565b6101f1610255366004610d7a565b61065b565b61026d610268366004610bc2565b610708565b6040516101d59190610da3565b61023960045481565b600054610296906001600160a01b031681565b6040516001600160a01b0390911681526020016101d5565b6101f16102bc366004610e05565b61079d565b6101f16102cf366004610e3a565b61083d565b6000546001600160a01b031633146102ff57604051637bfa4b9f60e01b815260040160405180910390fd5b600061030a84610b75565b60028101805461ffff60c01b1916600160c81b17905560405190915084907f3656d2f4dca70a3297be55c767febe68f43570d5c52b232c19f17d44de400a849061035990869086904290610e8c565b60405180910390a250505050565b6000546001600160a01b0316331461039257604051637bfa4b9f60e01b815260040160405180910390fd5b806103b05760405163b4fa3fb360e01b815260040160405180910390fd5b600082815260016020526040812060028101549091600160401b9091046001600160401b031690036103fd57604051634660068b60e11b8152600481018490526024015b60405180910390fd5b6002810154600160c01b900460ff168061042257506002810154600160c81b900460ff165b1561044357604051630f7da8db60e01b8152600481018490526024016103f4565b600083815260026020818152604080842081516060810183526001878101805483528286018a8152426001600160401b0381811686890181815288548088018a55988d529b8a902096516003909802909601968755915193860193909355975193909601805467ffffffffffffffff1916939097169290921790955592549051938452919285929187917fefca15b8501e890ff1caf6c544ba15924ee0d7788a491002db40386d0e21405f910160405180910390a46001828101849055600283018054601490610521908490600160a01b900463ffffffff16610ee4565b92506101000a81548163ffffffff021916908363ffffffff16021790555050505050565b6000546001600160a01b0316331461057057604051637bfa4b9f60e01b815260040160405180910390fd5b8061058e5760405163b4fa3fb360e01b815260040160405180910390fd5b600061059983610b75565b8054838255600180830185905560028301805461ffff60c01b19168082559394509192909190601a906105da908490600160d01b900463ffffffff16610ee4565b825463ffffffff9182166101009390930a9283029190920219909116179055506003820180546001600160401b03421667ffffffffffffffff1990911681179091556040519081528390829086907f2decbf228226013df59dcd632d67ebdf82165426b293ca33c03365f2b4a24b549060200160405180910390a450505050565b6000546001600160a01b0316331461068657604051637bfa4b9f60e01b815260040160405180910390fd5b6001600160a01b0381166106ad5760405163b4fa3fb360e01b815260040160405180910390fd5b600080546040516001600160a01b03808516939216917f7e644d79422f17c01e4894b5f4f588d331ebfa28653d42ae832dc59e38c9798f91a3600080546001600160a01b0319166001600160a01b0392909216919091179055565b606060026000838152602001908152602001600020805480602002602001604051908101604052809291908181526020016000905b82821015610792576000848152602090819020604080516060810182526003860290920180548352600180820154848601526002909101546001600160401b031691830191909152908352909201910161073d565b505050509050919050565b6000546001600160a01b031633146107c857604051637bfa4b9f60e01b815260040160405180910390fd5b60006107d383610b75565b60028101805460ff60c01b1916600160c01b85151590810291909117909155604080519182526001600160401b034216602083015291925084917f19afb338db19d5bfeb27e17dc7178c3084fb71a5617c62f360c8b27639e511f6910160405180910390a2505050565b6000546001600160a01b0316331461086857604051637bfa4b9f60e01b815260040160405180910390fd5b831580610873575080155b156108915760405163b4fa3fb360e01b815260040160405180910390fd5b60008481526001602052604090206002810154600160401b90046001600160401b0316156108f9578054600282015460405163575159d960e01b8152600481018890526024810192909252600160401b90046001600160401b031660448201526064016103f4565b6000429050604051806101400160405280848152602001848152602001866001600160401b03168152602001826001600160401b031681526020018563ffffffff168152602001600063ffffffff168152602001600015158152602001600015158152602001600063ffffffff16815260200160006001600160401b031681525060016000888152602001908152602001600020600082015181600001556020820151816001015560408201518160020160006101000a8154816001600160401b0302191690836001600160401b0316021790555060608201518160020160086101000a8154816001600160401b0302191690836001600160401b0316021790555060808201518160020160106101000a81548163ffffffff021916908363ffffffff16021790555060a08201518160020160146101000a81548163ffffffff021916908363ffffffff16021790555060c08201518160020160186101000a81548160ff02191690831515021790555060e08201518160020160196101000a81548160ff02191690831515021790555061010082015181600201601a6101000a81548163ffffffff021916908363ffffffff1602179055506101208201518160030160006101000a8154816001600160401b0302191690836001600160401b0316021790555090505085600360008663ffffffff1663ffffffff16815260200190815260200160002081905550600160046000828254610b199190610f08565b9091555050604080516001600160401b03808816825283166020820152849163ffffffff87169189917f058dfb1ffa105522e2631d7277c6b95ca0300b88848c21ec8a81d7797d31cd4f910160405180910390a4505050505050565b600081815260016020526040812060028101549091600160401b9091046001600160401b03169003610bbd57604051634660068b60e11b8152600481018390526024016103f4565b919050565b600060208284031215610bd457600080fd5b5035919050565b600061016082019050831515825282516020830152602083015160408301526040830151610c1460608401826001600160401b03169052565b5060608301516001600160401b038116608084015250608083015163ffffffff811660a08401525060a083015163ffffffff811660c08401525060c083015180151560e08401525060e0830151610100610c718185018315159052565b8401519050610120610c8a8482018363ffffffff169052565b8401516001600160401b0381166101408501529050509392505050565b600080600060408486031215610cbc57600080fd5b8335925060208401356001600160401b0380821115610cda57600080fd5b818601915086601f830112610cee57600080fd5b813581811115610cfd57600080fd5b876020828501011115610d0f57600080fd5b6020830194508093505050509250925092565b60008060408385031215610d3557600080fd5b50508035926020909101359150565b803563ffffffff81168114610bbd57600080fd5b600060208284031215610d6a57600080fd5b610d7382610d44565b9392505050565b600060208284031215610d8c57600080fd5b81356001600160a01b0381168114610d7357600080fd5b602080825282518282018190526000919060409081850190868401855b82811015610df85781518051855286810151878601528501516001600160401b03168585015260609093019290850190600101610dc0565b5091979650505050505050565b60008060408385031215610e1857600080fd5b8235915060208301358015158114610e2f57600080fd5b809150509250929050565b60008060008060808587031215610e5057600080fd5b8435935060208501356001600160401b0381168114610e6e57600080fd5b9250610e7c60408601610d44565b9396929550929360600135925050565b604081528260408201528284606083013760006060848301015260006060601f19601f86011683010190506001600160401b0383166020830152949350505050565b634e487b7160e01b600052601160045260246000fd5b63ffffffff818116838216019080821115610f0157610f01610ece565b5092915050565b80820180821115610f1b57610f1b610ece565b9291505056fea26469706673582212205936f7985e3c29703f81f3fc2595ca65c4458db51c577f9f58f1ae3f9e7b5a0d64736f6c63430008180033"
+}

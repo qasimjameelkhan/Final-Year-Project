@@ -4,6 +4,8 @@ import PortfolioList from "./ArtistDashboard/PortfolioList";
 import UploadArtworks from "./ArtistDashboard/UploadArtworks";
 import ArtList from "./ArtistDashboard/ArtList";
 import EditProfile from "./ArtistDashboard/EditProfile";
+import Claims from "./ArtistDashboard/Claims";
+import ArtistVerification from "./ArtistDashboard/ArtistVerification";
 
 const ArtistDashboard = () => {
   const [activeSection, setActiveSection] = useState("portfolio");
@@ -25,6 +27,10 @@ const ArtistDashboard = () => {
         return <ArtList />;
       case "editProfile":
         return <EditProfile />;
+      case "claims":
+        return <Claims />;
+      case "verification":
+        return <ArtistVerification />;
       default:
         return <p>Select an option from the dashboard.</p>;
     }
@@ -64,14 +70,14 @@ const ArtistDashboard = () => {
     <div className="dashboard">
       {user.isVerifiedArtist === true ? (
         <div>
-          <header className="header">
-            <h1>Welcome to the Artist Dashboard</h1>
-            <p>Upload, manage, and showcase your art pieces professionally.</p>
+          <header className="ad-header">
+            <h1>Your studio</h1>
+            <p>Upload artworks, track their checks, and answer claims, all in one place.</p>
           </header>
 
-          <nav className="nav">
+          <nav className="ad-tabs" aria-label="Dashboard sections">
             <button
-              className={`nav-btn ${
+              className={`ad-tab ${
                 activeSection === "portfolio" ? "active" : ""
               }`}
               onClick={() => setActiveSection("portfolio")}
@@ -79,7 +85,7 @@ const ArtistDashboard = () => {
               My Portfolio
             </button>
             <button
-              className={`nav-btn ${
+              className={`ad-tab ${
                 activeSection === "upload" ? "active" : ""
               }`}
               onClick={() => setActiveSection("upload")}
@@ -87,7 +93,7 @@ const ArtistDashboard = () => {
               Upload Artworks
             </button>
             <button
-              className={`nav-btn ${
+              className={`ad-tab ${
                 activeSection === "artworks" ? "active" : ""
               }`}
               onClick={() => setActiveSection("artworks")}
@@ -95,54 +101,68 @@ const ArtistDashboard = () => {
               My Artworks
             </button>
             <button
-              className={`nav-btn ${
+              className={`ad-tab ${
                 activeSection === "editProfile" ? "active" : ""
               }`}
               onClick={() => setActiveSection("editProfile")}
             >
               Edit Profile
             </button>
+            <button
+              className={`ad-tab ${
+                activeSection === "claims" ? "active" : ""
+              }`}
+              onClick={() => setActiveSection("claims")}
+            >
+              Claims
+            </button>
+            <button
+              className={`ad-tab ${
+                activeSection === "verification" ? "active" : ""
+              }`}
+              onClick={() => setActiveSection("verification")}
+            >
+              Verification
+            </button>
           </nav>
 
-          <main className="content">{renderSection()}</main>
+          <main className="ad-content">{renderSection()}</main>
         </div>
       ) : (
-        <div className="not-verified">
-          <p>You are not approved by admin, Please wait few minutes</p>
+        <div className="not-verified-panel">
+          <ArtistVerification />
         </div>
       )}
       <style jsx>{`
         .dashboard {
-          font-family: Arial, sans-serif;
-          background: linear-gradient(to right, #e6f7e6, #f9f9f9);
-          color: #333;
-          padding: 20px;
-          border-radius: 10px;
-          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+          color: var(--ink);
           max-width: 1200px;
-          margin: auto;
-          border: 1px solid #d3e9d3;
-          margin-top: 30px;
-          margin-bottom: 30px;
-          min-height: ${user.isVerifiedArtist === true ? "100vh" : "30vh"};
+          margin: 30px auto;
+          padding: 0 1.5rem;
+          box-sizing: border-box;
+          min-height: ${user.isVerifiedArtist === true ? "70vh" : "30vh"};
         }
 
-        .header {
-          text-align: center;
-          background: #e6f7e6;
-          padding: 20px;
-          border-radius: 10px;
-          margin-bottom: 20px;
-          border: 1px solid #cce5cc;
+        .ad-header {
+          padding: 0.5rem 0 1.25rem;
         }
 
-        .header h1 {
-          color: #336633;
-          font-size: 2rem;
+        .ad-header h1 {
+          font-size: clamp(1.7rem, 3vw, 2.3rem);
+          margin: 0;
         }
 
-        .header p {
-          color: #555;
+        .ad-header p {
+          color: var(--ink-soft);
+          margin: 0.4rem 0 0;
+        }
+
+        .not-verified-panel {
+          max-width: 1000px;
+          margin: 1rem auto;
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          padding: 1.5rem;
+          border-radius: var(--r-card);
         }
 
         .not-verified {
@@ -151,41 +171,52 @@ const ArtistDashboard = () => {
           padding: 20px;
         }
 
-        .nav {
+        .ad-tabs {
           display: flex;
-          justify-content: space-around;
-          background: #f1f1f1;
-          padding: 10px;
-          border-radius: 10px;
-          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-          margin-bottom: 20px;
+          flex-wrap: wrap;
+          gap: 4px;
+          width: fit-content;
+          max-width: 100%;
+          padding: 5px;
+          margin-bottom: 1.25rem;
+          border-radius: 999px;
+          background: var(--glass);
+          backdrop-filter: var(--blur);
+          -webkit-backdrop-filter: var(--blur);
+          border: 1px solid var(--glass-line);
+          box-shadow: var(--shadow-soft);
         }
 
-        .nav-btn {
-          padding: 10px 20px;
+        .ad-tab {
+          padding: 0.55rem 1.1rem;
           border: none;
-          border-radius: 20px;
-          background: #e6e6e6;
-          cursor: pointer;
-          transition: background 0.3s;
-          color: #333;
+          border-radius: 999px;
+          background: none;
+          color: var(--ink-soft);
+          font-weight: 700;
+          font-size: 0.92rem;
+          transition: background 0.15s, color 0.15s;
         }
 
-        .nav-btn:hover {
-          background: #d6f5d6;
+        .ad-tab:hover {
+          color: var(--ink);
+          background: rgba(255, 255, 255, 0.7);
         }
 
-        .nav-btn.active {
-          background: #66cc66;
-          color: white;
+        .ad-tab.active {
+          background: #fff;
+          color: var(--accent);
+          box-shadow: 0 6px 16px -8px rgba(107, 78, 255, 0.45);
         }
 
-        .content {
-          background: white;
-          padding: 20px;
-          border-radius: 10px;
-          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-          border: 1px solid #d9d9d9;
+        .ad-content {
+          padding: 1.75rem;
+          border-radius: var(--r-panel);
+          background: var(--glass);
+          backdrop-filter: var(--blur);
+          -webkit-backdrop-filter: var(--blur);
+          border: 1px solid var(--glass-line);
+          box-shadow: var(--shadow-soft);
         }
 
         .form {
@@ -201,29 +232,29 @@ const ArtistDashboard = () => {
 
         .form-label span {
           margin-bottom: 5px;
-          color: #666;
+          color: var(--ink-soft);
           font-weight: bold;
         }
 
         .input {
           padding: 10px;
-          border: 1px solid #ccc;
-          border-radius: 5px;
+          border: 1px solid var(--line);
+          border-radius: 10px;
         }
 
         .btn-submit {
           padding: 10px 15px;
           border: none;
-          background: #66cc66;
+          background: var(--prism);
           color: white;
-          border-radius: 5px;
+          border-radius: 10px;
           cursor: pointer;
           transition: background 0.3s;
           font-weight: bold;
         }
 
         .btn-submit:hover {
-          background: #55aa55;
+          filter: brightness(1.06);
         }
 
         .artwork-cards {
@@ -232,28 +263,6 @@ const ArtistDashboard = () => {
           gap: 20px;
         }
 
-        .card {
-          background: #f9f9f9;
-          border: 1px solid #ddd;
-          border-radius: 10px;
-          overflow: hidden;
-          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        .card img {
-          width: 100%;
-          height: auto;
-        }
-
-        .card h3 {
-          margin: 10px;
-          font-size: 1.2rem;
-        }
-
-        .card p {
-          margin: 10px;
-          color: #666;
-        }
       `}</style>
     </div>
   );

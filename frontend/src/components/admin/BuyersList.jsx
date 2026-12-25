@@ -74,7 +74,7 @@ const BuyersList = () => {
             .main-content {
               flex: 1;
               margin-left: 250px;
-              background: #f8f9fa;
+              background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
               min-height: 100vh;
             }
 
@@ -83,7 +83,7 @@ const BuyersList = () => {
             }
 
             h1 {
-              color: #333;
+              color: var(--ink);
               margin-bottom: 1.5rem;
               font-size: 1.5rem;
             }
@@ -102,44 +102,44 @@ const BuyersList = () => {
             .buyers-table td {
               padding: 1rem;
               text-align: left;
-              border-bottom: 1px solid #eee;
+              border-bottom: 1px solid var(--line);
             }
 
             .buyers-table th {
-              background-color: #f8f9fa;
+              background-color: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
               font-weight: 600;
-              color: #495057;
+              color: var(--ink);
             }
 
             .buyers-table tr:hover {
-              background-color: #f8f9fa;
+              background-color: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
             }
 
             .status-badge {
               padding: 0.25rem 0.5rem;
-              border-radius: 4px;
+              border-radius: 10px;
               font-size: 0.875rem;
               font-weight: 500;
             }
 
             .status-badge.active {
-              background-color: #d4edda;
-              color: #155724;
+              background-color: var(--success-soft);
+              color: var(--success);
             }
 
             .status-badge.inactive {
-              background-color: #f8d7da;
-              color: #721c24;
+              background-color: var(--danger-soft);
+              color: var(--danger);
             }
 
             .error-message {
-              color: #721c24;
+              color: var(--danger);
               margin-bottom: 1rem;
             }
 
             .no-data {
               text-align: center;
-              color: #6c757d;
+              color: var(--ink-soft);
               padding: 2rem;
             }
 

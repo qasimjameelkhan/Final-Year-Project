@@ -137,22 +137,22 @@ const MakeTransaction = () => {
         }
 
         .transaction-card {
-          background: white;
-          border-radius: 12px;
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-card);
+          box-shadow: var(--shadow-soft);
           padding: 2rem;
         }
 
         h2 {
           text-align: center;
-          color: #333;
+          color: var(--ink);
           margin-bottom: 2rem;
           font-size: 1.8rem;
         }
 
         .transaction-details {
-          background: #f8f9fa;
-          border-radius: 8px;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-control);
           padding: 1.5rem;
           margin-bottom: 2rem;
         }
@@ -161,7 +161,7 @@ const MakeTransaction = () => {
           display: flex;
           justify-content: space-between;
           padding: 0.8rem 0;
-          border-bottom: 1px solid #eee;
+          border-bottom: 1px solid var(--line);
         }
 
         .detail-item:last-child {
@@ -171,7 +171,7 @@ const MakeTransaction = () => {
         .detail-item.total {
           font-weight: bold;
           font-size: 1.1rem;
-          color: #333;
+          color: var(--ink);
         }
 
         .detail-item.remaining {
@@ -188,42 +188,42 @@ const MakeTransaction = () => {
         .back-btn,
         .confirm-btn {
           padding: 0.8rem 1.5rem;
-          border-radius: 6px;
+          border-radius: 10px;
           font-weight: 500;
           cursor: pointer;
           transition: all 0.3s ease;
         }
 
         .back-btn {
-          background: #f8f9fa;
-          color: #333;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          color: var(--ink);
           text-decoration: none;
-          border: 1px solid #ddd;
+          border: 1px solid var(--line);
         }
 
         .back-btn:hover {
-          background: #e9ecef;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
 
         .confirm-btn {
-          background: #28a745;
+          background: var(--success);
           color: white;
           border: none;
         }
 
         .confirm-btn:hover {
-          background: #218838;
+          background: var(--success);
         }
 
         .confirm-btn:disabled {
-          background: #6c757d;
+          background: var(--ink-soft);
           cursor: not-allowed;
         }
 
         .loading {
           text-align: center;
           padding: 2rem;
-          color: #666;
+          color: var(--ink-soft);
         }
       `}</style>
     </div>

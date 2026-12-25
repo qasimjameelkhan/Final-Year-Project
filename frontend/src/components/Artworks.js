@@ -7,7 +7,9 @@ import { toast } from "react-toastify";
 const Artworks = () => {
   const dispatch = useDispatch();
   const { publicArts, loading, error } = useSelector((state) => state.art);
-  const { isAuthenticated } = useSelector((state) => state.user);
+  const { isAuthenticated, user } = useSelector((state) => state.user);
+  // Visitors see the button (it asks them to log in); artists and admins don't
+  const canBuy = !isAuthenticated || user?.type === "BUYER";
   const [searchTerm, setSearchTerm] = useState("");
   const [category, setCategory] = useState("all");
   const [priceRange, setPriceRange] = useState("all");
@@ -166,7 +168,7 @@ const Artworks = () => {
                   By {art?.user?.username || "Unknown"}
                 </span>
               </div>
-              {art.status !== "SOLD" && (
+              {art.status !== "SOLD" && canBuy && (
                 <button
                   className="add-to-cart-button"
                   onClick={() => handleAddToCart(art.id)}
@@ -199,14 +201,14 @@ const Artworks = () => {
 
         .page-title {
           font-size: 2.5rem;
-          color: #333;
+          color: var(--ink);
           text-align: center;
           margin-bottom: 0.5rem;
         }
 
         .page-subtitle {
           font-size: 1.1rem;
-          color: #666;
+          color: var(--ink-soft);
           text-align: center;
           margin-bottom: 2rem;
         }
@@ -220,8 +222,8 @@ const Artworks = () => {
 
         .search-filter input {
           padding: 0.75rem 1rem;
-          border: 1px solid #ddd;
-          border-radius: 8px;
+          border: 1px solid var(--line);
+          border-radius: var(--r-control);
           width: 300px;
           font-size: 1rem;
         }
@@ -229,8 +231,8 @@ const Artworks = () => {
         .category-filter select,
         .price-filter select {
           padding: 0.75rem 1rem;
-          border: 1px solid #ddd;
-          border-radius: 8px;
+          border: 1px solid var(--line);
+          border-radius: var(--r-control);
           font-size: 1rem;
           min-width: 200px;
         }
@@ -243,10 +245,10 @@ const Artworks = () => {
         }
 
         .artwork-card {
-          background: white;
-          border-radius: 12px;
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-card);
           overflow: hidden;
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--shadow-soft);
           transition: transform 0.3s ease;
         }
 
@@ -257,7 +259,7 @@ const Artworks = () => {
         .artwork-image-container {
           position: relative;
           padding-top: 75%;
-          background: #f3f4f6;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
 
         .artwork-image {
@@ -275,12 +277,12 @@ const Artworks = () => {
 
         .artwork-title {
           font-size: 1.25rem;
-          color: #333;
+          color: var(--ink);
           margin-bottom: 0.5rem;
         }
 
         .artwork-description {
-          color: #666;
+          color: var(--ink-soft);
           margin-bottom: 1rem;
           display: -webkit-box;
           -webkit-line-clamp: 3;
@@ -295,27 +297,27 @@ const Artworks = () => {
         }
 
         .artwork-category {
-          background: #f3f4f6;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
           padding: 0.25rem 0.75rem;
           border-radius: 20px;
           font-size: 0.9rem;
-          color: #666;
+          color: var(--ink-soft);
         }
 
         .artwork-price {
           font-weight: 600;
-          color: #333;
+          color: var(--ink);
         }
 
         .artist-info {
-          color: #666;
+          color: var(--ink-soft);
           font-size: 0.9rem;
         }
 
         .no-results {
           text-align: center;
           padding: 2rem;
-          color: #666;
+          color: var(--ink-soft);
         }
 
         .loading-container {
@@ -330,7 +332,7 @@ const Artworks = () => {
           width: 40px;
           height: 40px;
           border: 4px solid #f3f3f3;
-          border-top: 4px solid #3498db;
+          border-top: 4px solid var(--accent);
           border-radius: 50%;
           animation: spin 1s linear infinite;
           margin-bottom: 1rem;
@@ -348,9 +350,9 @@ const Artworks = () => {
         .error-container {
           text-align: center;
           padding: 2rem;
-          color: #dc2626;
-          background: #fee2e2;
-          border-radius: 8px;
+          color: var(--danger);
+          background: var(--danger-soft);
+          border-radius: var(--r-control);
           margin: 2rem auto;
           max-width: 600px;
         }
@@ -374,10 +376,10 @@ const Artworks = () => {
         .add-to-cart-button {
           width: 100%;
           padding: 0.75rem;
-          background: #4f46e5;
+          background: var(--prism);
           color: white;
           border: none;
-          border-radius: 8px;
+          border-radius: var(--r-control);
           font-weight: 500;
           cursor: pointer;
           transition: all 0.3s ease;
@@ -385,7 +387,7 @@ const Artworks = () => {
         }
 
         .add-to-cart-button:hover {
-          background: #4338ca;
+          background: var(--accent-deep);
           transform: translateY(-2px);
         }
 
@@ -396,10 +398,10 @@ const Artworks = () => {
         .sold {
           width: 100%;
           padding: 0.8rem;
-          background-color: #6c757d;
+          background-color: var(--ink-soft);
           color: white;
           border: none;
-          border-radius: 4px;
+          border-radius: 10px;
           cursor: not-allowed;
         }
       `}</style>

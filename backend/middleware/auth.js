@@ -20,11 +20,15 @@ const isAuthenticatedUser = catchAsyncError(async(req, res, next) =>{
 
       const user = await prisma.user.findUnique({
         where: {userid: decodedData.userid},
-        select: {userid: true, email: true, username: true, type: true}
+        select: {userid: true, email: true, username: true, type: true, isBlocked: true}
       })
 
       if(!user){
         return next(new errorHandler("User not found", 401))
+      }
+
+      if(user.isBlocked){
+        return next(new errorHandler("Your account has been blocked", 403))
       }
 
       const userData = {

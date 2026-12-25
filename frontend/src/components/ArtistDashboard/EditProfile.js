@@ -127,18 +127,18 @@ const EditProfile = () => {
           height: 150px;
           border-radius: 50%;
           object-fit: cover;
-          border: 3px solid #ddd;
+          border: 3px solid var(--line);
         }
         .profile-placeholder {
           width: 150px;
           height: 150px;
           border-radius: 50%;
-          background: #f0f0f0;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
           display: flex;
           align-items: center;
           justify-content: center;
           margin: 0 auto;
-          border: 3px solid #ddd;
+          border: 3px solid var(--line);
         }
         .profile-form {
           display: flex;
@@ -155,21 +155,21 @@ const EditProfile = () => {
         }
         .form-group input {
           padding: 8px;
-          border: 1px solid #ddd;
-          border-radius: 4px;
+          border: 1px solid var(--line);
+          border-radius: 10px;
         }
         .save-button {
           padding: 10px 20px;
-          background-color: #4caf50;
+          background-color: var(--accent);
           color: white;
           border: none;
-          border-radius: 4px;
+          border-radius: 10px;
           cursor: pointer;
           font-size: 16px;
           margin-top: 10px;
         }
         .save-button:hover {
-          background-color: #45a049;
+          background-color: var(--accent-deep);
         }
       `}</style>
     </div>

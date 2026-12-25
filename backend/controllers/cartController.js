@@ -1,6 +1,8 @@
 const errorHandler = require("../utils/errorHandler");
 const catchAsyncError = require("../middleware/catchAsyncError");
 const { PrismaClient } = require("@prisma/client");
+const { trackInteraction } = require("../utils/recommender");
+const { safeUser, PUBLIC_USER_SELECT } = require("../utils/safeUser");
 
 const prisma = new PrismaClient();
 
@@ -8,6 +10,11 @@ const prisma = new PrismaClient();
 const addToCart = catchAsyncError(async (req, res, next) => {
   const { artId } = req.body;
   const userId = req.user.userid;
+
+  // Only buyer accounts can buy (artists sell, admins manage)
+  if (req.user.type !== "BUYER") {
+    return next(new errorHandler("Only buyer accounts can buy artwork", 403));
+  }
 
   // Check if art exists
   const art = await prisma.arts.findUnique({
@@ -53,6 +60,8 @@ const addToCart = catchAsyncError(async (req, res, next) => {
   }
 
   // Add to cart
+  trackInteraction(userId, parseInt(artId), "CART");
+
   const cartItem = await prisma.cart.create({
     data: {
       userId: userId,
@@ -79,7 +88,7 @@ const getCart = catchAsyncError(async (req, res, next) => {
     include: {
       art: {
         include: {
-          user: true,
+          user: { select: PUBLIC_USER_SELECT },
         },
       },
     },

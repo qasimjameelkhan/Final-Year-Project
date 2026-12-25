@@ -17,6 +17,7 @@ const Auth = () => {
   const [role, setRole] = useState("");
   const [file, setFile] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     if (error) {
@@ -44,12 +45,13 @@ const Auth = () => {
   const handleAuthAction = async (e) => {
     e.preventDefault();
     setErrorMessage(""); // Clear previous error messages
+    setNotice("");
 
     // Validation for username
     if (isSignUp === true) {
       const usernameRegex = /^.{6,20}$/;
       if (!usernameRegex.test(fullName)) {
-        setErrorMessage("Username must be between 8 and 20 characters long.");
+        setErrorMessage("Username must be between 6 and 20 characters long.");
         return;
       }
 
@@ -86,227 +88,266 @@ const Auth = () => {
       setFile(null);
     };
 
-    try {
-      if (isSignUp === true) {
-        if (role === "ARTIST" && file === null) {
-          setErrorMessage("Please upload a file");
-          return null;
-        }
-        dispatch(register(RegisterformData));
-        if (error === null) {
-          toast.success("Registraction Success");
-          clearFields();
-        }
-      } else {
-        dispatch(login(formData));
-        if (error === null) {
-          toast.success("Login Success");
-          clearFields();
-        }
+    if (isSignUp === true) {
+      if (role === "ARTIST" && file === null) {
+        setErrorMessage("Please upload your portfolio PDF.");
+        return;
       }
-    } catch (error) {
-      console.error(error);
+      const created = await dispatch(register(RegisterformData));
+      if (created) {
+        const newEmail = email;
+        clearFields();
+        setEmail(newEmail);
+        setIsSignUp(false);
+        setNotice(
+          role === "ARTIST"
+            ? "Account created. Log in to continue. We're checking your portfolio now."
+            : "Account created. Log in to continue."
+        );
+        toast.success("Account created");
+      }
+    } else {
+      const ok = await dispatch(login(formData));
+      if (ok) {
+        clearFields();
+        toast.success("Logged in");
+      }
     }
   };
 
-  const handleLogout = async () => {
-    alert("Logged out successfully!");
-  };
-
   return (
-    <div>
-      <style>
-        {`
-          .auth-page {
-            max-width: 450px;
-            margin: 5rem auto;
-            padding: 2.5rem;
-            background: linear-gradient(145deg, #ffffff, #f0f0f0);
-            border-radius: 12px;
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-            font-family: 'Arial', sans-serif;
-          }
+    <div className="auth-wrap">
+      <div className="auth-panel glass prism-edge">
+        <aside className="auth-side">
+          <h1>{isSignUp ? "Join ArtistryHub" : "Welcome back"}</h1>
+          <p>
+            {isSignUp
+              ? "Buy original art with proof of who made it, or sell your own work with your authorship recorded on the blockchain."
+              : "Log in to see your recommendations, cart and wallet, or to manage your artworks."}
+          </p>
+          <ul>
+            <li>Every upload is checked for copies</li>
+            <li>Authorship recorded on Polygon</li>
+            <li>Refunds if a piece proves stolen</li>
+          </ul>
+        </aside>
 
-          .auth-page h1 {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            color: #333;
-          }
-
-          .auth-page form {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 1rem;
-          }
-
-          .auth-page input, .auth-page select {
-            margin-bottom: 1rem;
-            padding: 0.9rem;
-            font-size: 1rem;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-          }
-
-          .auth-page button {
-            padding: 0.9rem;
-            font-size: 1rem;
-            border: none;
-            border-radius: 6px;
-            background-color:rgb(85, 145, 67);
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.3s;
-          }
-
-          .auth-page button:hover {
-            background-color:rgb(85, 151, 75);
-          }
-
-          .auth-page .google-login {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 1rem;
-            padding: 1rem;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border: 2px solid #db4437;
-            border-radius: 6px;
-            color: #db4437;
-            background-color: white;
-            cursor: pointer;
-            transition: all 0.3s;
-          }
-
-          .auth-page .google-login img {
-            margin-right: 0.8rem;
-            height: 20px;
-          }
-
-          .auth-page .google-login:hover {
-            background-color: #db4437;
-            color: white;
-          }
-
-          .auth-page p {
-            text-align: center;
-            margin-top: 1rem;
-          }
-
-          .auth-page p button {
-            background: none;
-            border: none;
-            color: #007bff;
-            text-decoration: underline;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: color 0.3s;
-          }
-
-          .auth-page p button:hover {
-            color: #0056b3;
-          }
-
-          .auth-page .error-message {
-            color: red;
-            font-size: 0.9rem;
-            text-align: center;
-            margin-top: 1rem;
-          }
-        `}
-      </style>
-      <div className="auth-page">
-        <>
-          <h1>{isSignUp ? "Sign Up" : "Login"}</h1>
-
-          <p>or</p>
+        <section className="auth-form">
+          <div className="auth-switch" role="tablist" aria-label="Log in or sign up">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!isSignUp}
+              className={!isSignUp ? "on" : ""}
+              onClick={() => { setIsSignUp(false); setErrorMessage(""); setNotice(""); }}
+            >
+              Log in
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isSignUp}
+              className={isSignUp ? "on" : ""}
+              onClick={() => { setIsSignUp(true); setErrorMessage(""); setNotice(""); }}
+            >
+              Sign up
+            </button>
+          </div>
 
           <form onSubmit={handleAuthAction}>
-            {isSignUp === true ? (
+            {isSignUp && (
+              <label>
+                Username
+                <input type="text" placeholder="6 to 20 characters" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
+              </label>
+            )}
+            <label>
+              Email
+              <input type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            </label>
+            <label>
+              Password
+              <input
+                type="password"
+                autoComplete={isSignUp ? "new-password" : "current-password"}
+                placeholder={isSignUp ? "8+ characters, a capital letter and a number" : "Your password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </label>
+            {isSignUp && (
               <>
-                <input
-                  type="text"
-                  placeholder="Username"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  required
-                />
-                <input
-                  type="email"
-                  placeholder="Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-                <input
-                  type="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-                <input
-                  type="text"
-                  placeholder="Address"
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  required
-                />
-                <select
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  required
-                >
-                  <option value="">Select Role</option>
-                  <option value="ARTIST">Artist</option>
-                  <option value="BUYER">Buyer</option>
-                </select>
-
-                {role.length > 0 && role === "ARTIST" && (
-                  <input
-                    type="file"
-                    accept="application/pdf"
-                    onChange={handleFileChange}
-                    placeholder="Select a file"
-                  />
+                <label>
+                  Address
+                  <input type="text" placeholder="City and country" value={address} onChange={(e) => setAddress(e.target.value)} required />
+                </label>
+                <label>
+                  I want to
+                  <select value={role} onChange={(e) => setRole(e.target.value)} required>
+                    <option value="">Choose one</option>
+                    <option value="BUYER">Buy artwork</option>
+                    <option value="ARTIST">Sell my artwork</option>
+                  </select>
+                </label>
+                {role === "ARTIST" && (
+                  <label>
+                    Portfolio (PDF)
+                    <input type="file" accept="application/pdf" onChange={handleFileChange} />
+                    <span className="auth-hint">
+                      Include images of your work. We check them before your first upload, usually within a minute.
+                    </span>
+                  </label>
                 )}
               </>
-            ) : (
-              <div className="login-container">
-                <input
-                  type="email"
-                  placeholder="Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-
-                <input
-                  type="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-              </div>
             )}
 
-            <button type="submit">{isSignUp ? "Sign Up" : "Login"}</button>
-          </form>
+            {notice && <div className="auth-notice" role="status">{notice}</div>}
+            {errorMessage && <div className="auth-error" role="alert">{errorMessage}</div>}
 
-          {errorMessage && <div className="error-message">{errorMessage}</div>}
-
-          <p>
-            {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
-            <button onClick={() => setIsSignUp(!isSignUp)}>
-              {isSignUp ? "Login" : "Sign Up"}
+            <button type="submit" className="btn-prism auth-submit">
+              {isSignUp ? "Create account" : "Log in"}
             </button>
-          </p>
-        </>
-        {/* )} */}
+          </form>
+        </section>
       </div>
+
+      <style>{`
+        .auth-wrap {
+          max-width: 980px;
+          margin: 3rem auto;
+          padding: 0 1.5rem;
+        }
+        .auth-panel {
+          display: grid;
+          grid-template-columns: 1fr 1.1fr;
+          border-radius: var(--r-panel);
+          overflow: hidden;
+        }
+        .auth-side {
+          padding: 2.75rem;
+          background:
+            radial-gradient(120% 90% at 0% 0%, rgba(107, 78, 255, 0.22), transparent 60%),
+            radial-gradient(90% 80% at 100% 100%, rgba(31, 181, 214, 0.2), transparent 60%);
+          border-right: 1px solid var(--glass-line);
+        }
+        .auth-side h1 {
+          font-size: clamp(1.7rem, 3vw, 2.3rem);
+          margin: 0 0 1rem;
+        }
+        .auth-side p {
+          color: var(--ink-soft);
+          margin: 0 0 1.75rem;
+        }
+        .auth-side ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          display: grid;
+          gap: 0.7rem;
+        }
+        .auth-side li {
+          position: relative;
+          padding-left: 1.6rem;
+          font-weight: 600;
+          font-size: 0.95rem;
+        }
+        .auth-side li::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0.3rem;
+          width: 0.8rem;
+          height: 0.8rem;
+          border-radius: 3px;
+          transform: rotate(45deg);
+          background: var(--prism);
+        }
+        .auth-form {
+          padding: 2.5rem 2.75rem;
+          background: rgba(255, 255, 255, 0.45);
+        }
+        .auth-switch {
+          display: inline-flex;
+          padding: 4px;
+          border-radius: 999px;
+          background: rgba(23, 25, 51, 0.06);
+          margin-bottom: 1.5rem;
+        }
+        .auth-switch button {
+          border: none;
+          background: none;
+          padding: 0.5rem 1.2rem;
+          border-radius: 999px;
+          font-weight: 700;
+          color: var(--ink-soft);
+        }
+        .auth-switch button.on {
+          background: #fff;
+          color: var(--ink);
+          box-shadow: 0 4px 12px -6px rgba(43, 36, 120, 0.4);
+        }
+        .auth-form form {
+          display: grid;
+          gap: 1rem;
+        }
+        .auth-form label {
+          display: grid;
+          gap: 0.4rem;
+          font-size: 0.88rem;
+          font-weight: 700;
+        }
+        .auth-form input:not([type="file"]),
+        .auth-form select {
+          padding: 0.8rem 0.95rem;
+          font-size: 0.98rem;
+          font-weight: 500;
+          width: 100%;
+          box-sizing: border-box;
+        }
+        .auth-hint {
+          font-weight: 500;
+          color: var(--ink-soft);
+          font-size: 0.82rem;
+        }
+        .auth-notice {
+          padding: 0.7rem 0.9rem;
+          border-radius: var(--r-control);
+          background: var(--success-soft);
+          color: var(--success);
+          font-size: 0.9rem;
+          font-weight: 600;
+        }
+        .auth-error {
+          padding: 0.7rem 0.9rem;
+          border-radius: var(--r-control);
+          background: var(--danger-soft);
+          color: var(--danger);
+          font-size: 0.9rem;
+          font-weight: 600;
+        }
+        .auth-submit {
+          margin-top: 0.5rem;
+          padding: 0.85rem;
+          font-size: 1rem;
+        }
+        @media (max-width: 760px) {
+          .auth-panel {
+            grid-template-columns: 1fr;
+          }
+          .auth-side {
+            padding: 2rem;
+            border-right: none;
+            border-bottom: 1px solid var(--glass-line);
+          }
+          .auth-side ul {
+            display: none;
+          }
+          .auth-form {
+            padding: 2rem;
+          }
+        }
+      `}</style>
     </div>
   );
 };

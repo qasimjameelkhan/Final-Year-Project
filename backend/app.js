@@ -40,6 +40,10 @@ const cartRoutes = require("./routes/cartRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const transactionRoutes = require("./routes/transactionRoutes");
 const chat = require("./routes/chat.router");
+const blockchain = require("./routes/blockchain");
+const protection = require("./routes/protection");
+const recommendations = require("./routes/recommendations");
+const artistVerification = require("./routes/artistVerification");
 // Use routes
 app.use("/api/v1", authentication);
 app.use("/api/v1", users);
@@ -50,6 +54,10 @@ app.use("/api/v1", cartRoutes);
 app.use("/api/v1", orderRoutes);
 app.use("/api/v1", transactionRoutes);
 app.use("/api/v1", chat);
+app.use("/api/v1", blockchain);
+app.use("/api/v1", protection);
+app.use("/api/v1", recommendations);
+app.use("/api/v1", artistVerification);
 app.use(errorMiddleware);
 
 module.exports = app;

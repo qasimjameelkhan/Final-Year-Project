@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Auth from "./components/Auth/Auth";
 import Navbar from "./components/Navbar"; // Navbar component
 import Artists from "./components/Artists";
@@ -22,6 +22,12 @@ import WalletWrapper from "./components/wallet/WalletWrapper";
 import MakeTransaction from "./components/MakeTransaction";
 import BuyersList from "./components/admin/BuyersList";
 import ChatView from "./components/chat/ChatView";
+import VerifyArtwork from "./components/VerifyArtwork";
+import ClaimArtwork from "./components/ClaimArtwork";
+import ReviewQueue from "./components/admin/ReviewQueue";
+import DisputesAdmin from "./components/admin/DisputesAdmin";
+import ArtistVerificationAdmin from "./components/admin/ArtistVerificationAdmin";
+import RecommendedForYou from "./components/RecommendedForYou";
 
 const App = () => {
   return (
@@ -35,12 +41,17 @@ const App = () => {
         <Route path="/artists" element={<Artists />} />
         <Route path="/artworks" element={<Artworks />} />
         <Route path="/art/:id" element={<ArtDetails />} />
+        <Route path="/verify" element={<VerifyArtwork />} />
+        <Route path="/claim/:artId" element={<ClaimArtwork />} />
         {/* protected routes */}
         <Route path="/" element={<ProtectedRoute />}>
           {/* admin panel */}
           <Route path="/admin-dashboard" element={<Dashboard />} />
           <Route path="/artists-lists" element={<ArtistsList />} />
           <Route path="/buyer-lists" element={<BuyersList />} />
+          <Route path="/admin-reviews" element={<ReviewQueue />} />
+          <Route path="/admin-disputes" element={<DisputesAdmin />} />
+          <Route path="/admin-artists" element={<ArtistVerificationAdmin />} />
 
           {/* Dashboard routes */}
           <Route path="/artist-dashboard" element={<ArtistDashboard />} />
@@ -65,110 +76,142 @@ const App = () => {
   );
 };
 
-// Redesigned Home Component
-const Home = () => {
-  const [hoveredCard, setHoveredCard] = React.useState(null);
+// Home page: hero, recommendations, and how an artwork gets onto ArtistryHub
+const STEPS = [
+  {
+    title: "The artist uploads",
+    text: "New artists sign up with a portfolio, which we check before their first sale.",
+  },
+  {
+    title: "We check for copies",
+    text: "Each image is compared with every artwork here and searched for on the web.",
+  },
+  {
+    title: "Authorship is recorded",
+    text: "The artist's claim is written to the Polygon blockchain, so anyone can check it.",
+  },
+  {
+    title: "You buy with cover",
+    text: "The artist is paid 14 days after your purchase. If the piece proves stolen, you get a refund.",
+  },
+];
 
-  const homeStyle = {
-    textAlign: "center",
-    background: "#f7f3e9",
-    color: "#333333",
-    padding: "50px 20px",
-    borderRadius: "8px",
-    margin: "20px auto",
-    maxWidth: "1200px",
-    boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
-  };
+const Home = () => (
+  <div className="home">
+    <HeroSection />
+    <RecommendedForYou />
 
-  const titleStyle = {
-    fontSize: "42px",
-    fontWeight: "bold",
-    marginBottom: "20px",
-    color: "#6a9438",
-  };
-
-  const subtitleStyle = {
-    fontSize: "18px",
-    marginBottom: "30px",
-    color: "#555555",
-  };
-
-  const sectionStyle = {
-    display: "flex",
-    justifyContent: "space-around",
-    alignItems: "center",
-    flexWrap: "wrap",
-    marginTop: "30px",
-  };
-
-  const cardStyle = {
-    backgroundColor: "#ffffff",
-    color: "#0d1117",
-    borderRadius: "10px",
-    padding: "20px",
-    width: "300px",
-    textAlign: "center",
-    boxShadow: "0 4px 10px rgba(0, 0, 0, 0.1)",
-    margin: "10px",
-    transition: "transform 0.3s ease, box-shadow 0.3s ease",
-  };
-
-  const cardHoverStyle = {
-    transform: "translateY(-10px)",
-    boxShadow: "0 8px 16px rgba(0, 0, 0, 0.2)",
-  };
-
-  const handleMouseEnter = (cardIndex) => {
-    setHoveredCard(cardIndex);
-  };
-
-  const handleMouseLeave = () => {
-    setHoveredCard(null);
-  };
-
-  return (
-    <div>
-      <HeroSection />
-      <div style={homeStyle}>
-        <h1 style={titleStyle}>Welcome to ArtistryHub</h1>
-        <p style={subtitleStyle}>
-          Discover, create, and showcase stunning art in one unified platform.
-        </p>
-        <div style={sectionStyle}>
-          {[
-            {
-              title: "Explore Artists",
-              description:
-                "Find profiles of talented artists and their amazing works.",
-            },
-            {
-              title: "What's New",
-              description:
-                "Stay updated with the latest events and exhibitions.",
-            },
-            {
-              title: "Discover Artworks",
-              description:
-                "Browse through a curated collection of artworks and styles.",
-            },
-          ].map((card, index) => (
-            <div
-              key={index}
-              style={{
-                ...cardStyle,
-                ...(hoveredCard === index ? cardHoverStyle : {}),
-              }}
-              onMouseEnter={() => handleMouseEnter(index)}
-              onMouseLeave={handleMouseLeave}
-            >
-              <h2>{card.title}</h2>
-              <p>{card.description}</p>
-            </div>
-          ))}
-        </div>
+    <div className="journey-wrap">
+    <section className="journey glass prism-edge" aria-labelledby="journey-title">
+      <div className="journey-head">
+        <h2 id="journey-title">How a piece gets here</h2>
+        <p>Four checks stand between an upload and your wall.</p>
       </div>
+      <ol className="journey-steps">
+        {STEPS.map((s, i) => (
+          <li key={s.title}>
+            <span className="journey-num" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="journey-links">
+        <Link to="/artists" className="btn-glass">Meet the artists</Link>
+        <Link to="/whatsnew" className="btn-glass">See what's new</Link>
+      </div>
+    </section>
     </div>
-  );
-};
+
+    <style>{`
+      .journey-wrap {
+        max-width: 1200px;
+        margin: 3rem auto 4rem;
+        padding: 0 1.5rem;
+      }
+      .journey {
+        padding: 2.5rem;
+        border-radius: var(--r-panel);
+      }
+      .journey-head h2 {
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        margin: 0;
+      }
+      .journey-head p {
+        color: var(--ink-soft);
+        margin: 0.4rem 0 0;
+      }
+      .journey-steps {
+        list-style: none;
+        margin: 2rem 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+        counter-reset: none;
+      }
+      .journey-steps li {
+        position: relative;
+        padding-top: 3.25rem;
+      }
+      /* a thin line of light joins the steps */
+      .journey-steps li::before {
+        content: "";
+        position: absolute;
+        top: 1.1rem;
+        left: 2.6rem;
+        right: -1.5rem;
+        height: 1.5px;
+        background: linear-gradient(90deg, rgba(107, 78, 255, 0.45), rgba(31, 181, 214, 0.25));
+      }
+      .journey-steps li:last-child::before {
+        display: none;
+      }
+      .journey-num {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 2.25rem;
+        height: 2.25rem;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        color: var(--accent);
+        background: var(--glass-strong);
+        border: 1px solid var(--glass-line);
+        box-shadow: var(--shadow-soft);
+      }
+      .journey-steps h3 {
+        font-size: 1.05rem;
+        margin: 0 0 0.35rem;
+      }
+      .journey-steps p {
+        color: var(--ink-soft);
+        font-size: 0.93rem;
+        margin: 0;
+      }
+      .journey-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 2.25rem;
+      }
+      .journey-links a {
+        text-decoration: none;
+      }
+      @media (max-width: 900px) {
+        .journey { padding: 1.75rem; }
+        .journey-steps { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+        .journey-steps li:nth-child(2)::before { display: none; }
+      }
+      @media (max-width: 560px) {
+        .journey-steps { grid-template-columns: 1fr; }
+        .journey-steps li::before { display: none; }
+      }
+    `}</style>
+  </div>
+);
 
 export default App;

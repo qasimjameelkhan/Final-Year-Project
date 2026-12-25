@@ -43,9 +43,13 @@ const UploadArtworks = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await dispatch(createArt(formData));
-      toast.success("Artwork uploaded successfully");
-      window.location.reload();
+      const result = await dispatch(createArt(formData));
+      if (!result?.ok) {
+        toast.error(result?.message || "Upload failed");
+        return;
+      }
+      toast.success("Artwork uploaded. We're checking it for copies now.");
+      setTimeout(() => window.location.reload(), 1200);
       // Reset form
       setFormData({
         title: "",
@@ -161,19 +165,19 @@ const UploadArtworks = () => {
           max-width: 800px;
           margin: 0 auto;
           padding: 2rem;
-          background: white;
-          border-radius: 12px;
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-card);
+          box-shadow: var(--shadow-soft);
         }
 
         h2 {
-          color: #333;
+          color: var(--ink);
           font-size: 2rem;
           margin-bottom: 0.5rem;
         }
 
         .subtitle {
-          color: #666;
+          color: var(--ink-soft);
           margin-bottom: 2rem;
         }
 
@@ -197,15 +201,15 @@ const UploadArtworks = () => {
 
         label {
           font-weight: 600;
-          color: #444;
+          color: var(--ink);
         }
 
         input,
         textarea,
         select {
           padding: 0.75rem;
-          border: 1px solid #ddd;
-          border-radius: 6px;
+          border: 1px solid var(--line);
+          border-radius: 10px;
           font-size: 1rem;
           transition: border-color 0.3s;
         }
@@ -214,7 +218,7 @@ const UploadArtworks = () => {
         textarea:focus,
         select:focus {
           outline: none;
-          border-color: #4a90e2;
+          border-color: var(--accent);
         }
 
         textarea {
@@ -234,9 +238,9 @@ const UploadArtworks = () => {
 
         .file-label {
           padding: 0.75rem 1.5rem;
-          background: #f5f5f5;
-          border: 2px dashed #ddd;
-          border-radius: 6px;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border: 2px dashed var(--line);
+          border-radius: 10px;
           text-align: center;
           cursor: pointer;
           transition: all 0.3s;
@@ -244,7 +248,7 @@ const UploadArtworks = () => {
 
         .file-label:hover {
           background: #e9e9e9;
-          border-color: #4a90e2;
+          border-color: var(--accent);
         }
 
         .preview-container {
@@ -255,16 +259,16 @@ const UploadArtworks = () => {
           max-width: 100%;
           max-height: 300px;
           object-fit: contain;
-          border-radius: 6px;
-          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+          border-radius: 10px;
+          box-shadow: var(--shadow-soft);
         }
 
         .submit-btn {
           padding: 1rem 1.5rem;
-          background: #4a90e2;
+          background: var(--prism);
           color: white;
           border: none;
-          border-radius: 6px;
+          border-radius: 10px;
           font-size: 1rem;
           font-weight: 600;
           cursor: pointer;
@@ -272,7 +276,7 @@ const UploadArtworks = () => {
         }
 
         .submit-btn:hover:not(:disabled) {
-          background: #357abd;
+          background: var(--accent-deep);
         }
 
         .submit-btn:disabled {

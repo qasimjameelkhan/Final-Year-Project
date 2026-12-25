@@ -1,73 +1,13 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import ArtTile from "./ArtTile";
 
 export const Recommendation = ({ latestArts }) => {
-  const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    const months = [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December",
-    ];
-    const month = months[date.getMonth()];
-    const day = date.getDate();
-    const year = date.getFullYear();
-    return `${month} ${day}, ${year}`;
-  };
-
-  const getStatusBadge = (status) => {
-    const statusConfig = {
-      DRAFT: { text: "Draft", className: "status-draft" },
-      PUBLISHED: { text: "Available", className: "status-published" },
-      SOLD: { text: "Sold", className: "status-sold" },
-    };
-
-    const config = statusConfig[status] || {
-      text: status,
-      className: "status-default",
-    };
-    return (
-      <span className={`status-badge ${config.className}`}>{config.text}</span>
-    );
-  };
-
   return (
     <div className="latest-arts-container">
-      <h2 className="section-title">Recommended Arts</h2>
+      <h2 className="section-title">You may also like</h2>
       <div className="arts-grid">
         {latestArts.map((art) => (
-          <Link to={`/art/${art.id}`} key={art.id} className="art-card">
-            <div className="art-image-container">
-              <img src={art.imageUrl} alt={art.title} className="art-image" />
-              {getStatusBadge(art.status)}
-              <div className="art-overlay">
-                <div className="art-info">
-                  <h3 className="art-title">{art.title}</h3>
-                  <div className="artist-info">
-                    <img
-                      src={art.user?.profileImage || "/default-avatar.png"}
-                      alt={art.user?.username}
-                      className="artist-avatar"
-                    />
-                    <span className="artist-name">{art.user?.username}</span>
-                  </div>
-                  <div className="art-meta">
-                    <p className="art-date">{formatDate(art.createdAt)}</p>
-                    <p className="art-price">${art.price}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Link>
+          <ArtTile key={art.id} art={art} />
         ))}
       </div>
 
@@ -81,7 +21,7 @@ export const Recommendation = ({ latestArts }) => {
         .section-title {
           font-size: 2.25rem;
           font-weight: bold;
-          color: #1f2937;
+          color: var(--ink);
           text-align: center;
           margin-bottom: 2.5rem;
         }
@@ -107,8 +47,8 @@ export const Recommendation = ({ latestArts }) => {
           position: relative;
           aspect-ratio: 1 / 1;
           overflow: hidden;
-          border-radius: 1rem;
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+          border-radius: var(--r-card);
+          box-shadow: var(--shadow-lift);
         }
 
         .art-image {
@@ -196,20 +136,20 @@ export const Recommendation = ({ latestArts }) => {
         }
 
         .status-draft {
-          background-color: #6b7280;
+          background-color: var(--ink-soft);
         }
 
         .status-published,
         .status-live {
-          background-color: #22c55e;
+          background-color: var(--success);
         }
 
         .status-sold {
-          background-color: #ef4444;
+          background-color: var(--danger);
         }
 
         .status-default {
-          background-color: #4b5563;
+          background-color: var(--ink-soft);
         }
       `}</style>
     </div>

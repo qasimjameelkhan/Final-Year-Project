@@ -2,6 +2,7 @@ const errorHandler = require("../utils/errorHandler.js");
 const catchAsyncError = require("../middleware/catchAsyncError.js");
 const path = require("path");
 const { PrismaClient, userType } = require("@prisma/client");
+const { safeUser, PUBLIC_USER_SELECT } = require("../utils/safeUser");
 
 const prisma = new PrismaClient();
 
@@ -24,11 +25,11 @@ const getAllArtists = catchAsyncError(async (req, res, next) => {
     const artistsWithFiles = artists.map((artist) => {
       if (artist.files) {
         return {
-          ...artist,
+          ...safeUser(artist),
           fileUrl: `${process.env.API_URL}/Files/${JSON.parse(artist.files)}`,
         };
       }
-      return artist;
+      return safeUser(artist);
     });
 
     console.log("Users retrived successfully");
@@ -62,11 +63,11 @@ const getAllBuyers = catchAsyncError(async (req, res, next) => {
     const buyersWithFiles = buyers.map((buyer) => {
       if (buyer.files) {
         return {
-          ...buyer,
+          ...safeUser(buyer),
           fileUrl: `${process.env.API_URL}/Files/${JSON.parse(buyer.files)}`,
         };
       }
-      return buyer;
+      return safeUser(buyer);
     });
 
     console.log("Users retrived successfully");
@@ -96,7 +97,7 @@ const getUserProfile = catchAsyncError(async (req, res, next) => {
     }
 
     const profile = {
-      ...userProfile,
+      ...safeUser(userProfile),
       profileImage: userProfile.images
         ? `${process.env.API_URL}/Images/${JSON.parse(userProfile.images)}`
         : null,
@@ -204,7 +205,7 @@ const getAllPublicArtists = catchAsyncError(async (req, res, next) => {
     });
 
     const formattedUsers = users.map((user) => ({
-      ...user,
+      ...safeUser(user),
       profileImage: user.images
         ? `${process.env.API_URL}/Images/${JSON.parse(user.images)}`
         : null,
@@ -251,7 +252,7 @@ const getUserProfileForMessageService = catchAsyncError(async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "User found",
-      data: user,
+      data: safeUser(user),
     });
   } catch (error) {
     console.error("Error fetching user:", error);

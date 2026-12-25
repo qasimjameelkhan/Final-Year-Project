@@ -110,17 +110,17 @@ const PortfolioList = () => {
 
         .btn-add {
           padding: 10px 20px;
-          background: #4caf50;
+          background: var(--prism);
           color: white;
           border: none;
-          border-radius: 4px;
+          border-radius: 10px;
           cursor: pointer;
           font-weight: 600;
           transition: background 0.3s ease;
         }
 
         .btn-add:hover {
-          background: #45a049;
+          background: var(--accent-deep);
         }
 
         .modal {
@@ -129,7 +129,7 @@ const PortfolioList = () => {
           left: 0;
           right: 0;
           bottom: 0;
-          background: rgba(0, 0, 0, 0.5);
+          background: rgba(23, 25, 51, 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
           display: flex;
           justify-content: center;
           align-items: center;
@@ -137,8 +137,8 @@ const PortfolioList = () => {
         }
 
         .modal-content {
-          background: white;
-          border-radius: 8px;
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-control);
           max-width: 90%;
           max-height: 90vh;
           overflow-y: auto;
@@ -151,10 +151,10 @@ const PortfolioList = () => {
         }
 
         .portfolio-card {
-          background: white;
-          border-radius: 8px;
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-control);
           overflow: hidden;
-          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--shadow-soft);
           transition: transform 0.3s ease;
         }
 
@@ -179,12 +179,12 @@ const PortfolioList = () => {
 
         .portfolio-info h3 {
           margin: 0 0 10px 0;
-          color: #333;
+          color: var(--ink);
         }
 
         .portfolio-info p {
           margin: 0 0 15px 0;
-          color: #666;
+          color: var(--ink-soft);
           font-size: 14px;
         }
 
@@ -197,24 +197,24 @@ const PortfolioList = () => {
         .btn-delete {
           padding: 8px 15px;
           border: none;
-          border-radius: 4px;
+          border-radius: 10px;
           cursor: pointer;
           font-weight: 600;
           transition: all 0.3s ease;
         }
 
         .btn-edit {
-          background: #2196f3;
+          background: var(--prism);
           color: white;
         }
 
         .btn-delete {
-          background: #f44336;
+          background: var(--danger);
           color: white;
         }
 
         .btn-edit:hover {
-          background: #1976d2;
+          background: var(--accent-deep);
         }
 
         .btn-delete:hover {
@@ -226,11 +226,11 @@ const PortfolioList = () => {
         .no-portfolios {
           text-align: center;
           padding: 20px;
-          color: #666;
+          color: var(--ink-soft);
         }
 
         .error {
-          color: #f44336;
+          color: var(--danger);
         }
       `}</style>
     </div>

@@ -18,6 +18,22 @@ model User {
   images    Json?
   isVerifiedArtist Boolean
   isBlocked    Boolean @default(false)
+  strikes      Int     @default(0)       // upload rule violations
+  uploadBanUntil DateTime?               // temporary upload ban after a 2nd strike
+
+  // Artist verification & trust
+  verificationStatus String?             // PENDING | AUTO_APPROVED | NEEDS_REVIEW | APPROVED | REJECTED
+  verificationReport Json?               // results of the automatic portfolio checks
+  verifiedAt         DateTime?
+  trustScore         Int      @default(0) // 0-100
+  trustLevel         String?             // VERIFIED | NEW | RESTRICTED
+  instagramUsername  String?
+  instagramUserId    String?
+  instagramLinkedAt  DateTime?
+  instagramMatches   Int      @default(0) // portfolio images also found on the artist's own Instagram
+  socialProfileUrl   String?             // for the bio-code method
+  socialCode         String?
+  socialVerifiedAt   DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -32,6 +48,11 @@ model User {
   // Relations for Message
   sentChats     Chat[]   @relation("ChatSender")
   receivedChats Chat[]   @relation("ChatReceiver")
+
+  // Authorship protection
+  claimsFiled   Dispute[]     @relation("DisputeClaimant")
+  interactions  ArtInteraction[]
+  earningHolds  EarningHold[] @relation("HoldSeller")
 
 }
 
@@ -60,11 +81,35 @@ model Arts{
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  // Blockchain proof of authorship
+  fileHash          String?   // SHA-256 of the image file (0x...)
+  perceptualHash    String?   // 64-bit average hash (hex)
+  chainStatus       String?   // PENDING | REGISTERED | ALREADY_REGISTERED | FAILED
+  chainTxHash       String?
+  chainRegisteredAt DateTime?
+  differenceHash    String?   // 64-bit difference hash (hex), catches edited copies
+
+  // Copy detection & review
+  matchedArtId      Int?      // existing artwork this upload matched
+  matchDistance     Int?      // how different it is (0 = same image)
+  reviewReason      String?   // EDITED_COPY | FOUND_ONLINE
+  webMatches        Json?     // pages where the image was found online
+  proofFiles        Json?     // proof of creation uploaded by the artist
+  isRelisting       Boolean   @default(false) // same artist re-uploading their own work
+  authorshipCorrected Boolean @default(false) // restored to the real artist after a dispute
+  chainRetries      Int       @default(0)
+
+  // Recommendations
+  features          Json?     // image + text features used by the recommender
+
   // Relationship
   userId      Int
   user        User     @relation("UserArts", fields: [userId], references: [userid])
   carts       Cart[]
   orders      Order[]
+  claimsAgainst Dispute[] @relation("DisputeClaimedArt")
+  claimsFrom    Dispute[] @relation("DisputeClaimantArt")
+  interactions  ArtInteraction[]
 }
 
 model Wallet{
@@ -120,7 +165,60 @@ model Order{
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  hold      EarningHold?
+
   @@unique([artId]) // Each art can only be ordered once
+}
+
+// A claim that an artwork on ArtistryHub was stolen from the claimant
+model Dispute {
+  id             Int           @id @default(autoincrement())
+  claimantId     Int
+  claimant       User          @relation("DisputeClaimant", fields: [claimantId], references: [userid])
+  claimedArtId   Int           // the listing said to be stolen
+  claimedArt     Arts          @relation("DisputeClaimedArt", fields: [claimedArtId], references: [id])
+  claimantArtId  Int?          // the claimant's own upload (often the one rejected as a duplicate)
+  claimantArt    Arts?         @relation("DisputeClaimantArt", fields: [claimantArtId], references: [id])
+  message        String        @db.Text
+  links          Json?         // earlier posts online (URLs)
+  evidence       Json?         // uploaded proof files
+  response       String?       @db.Text // reply from the accused uploader
+  responseEvidence Json?
+  status         DisputeStatus @default(OPEN)
+  previousStatus artStatus     // listing status before it was frozen
+  adminNote      String?       @db.Text
+  reminderSentAt DateTime?     // uploader reminded to respond (day 5)
+  escalatedAt    DateTime?     // no response by the deadline (day 7)
+  createdAt      DateTime      @default(now())
+  resolvedAt     DateTime?
+}
+
+// What buyers look at, add to cart and buy (feeds the recommender)
+model ArtInteraction {
+  id        Int             @id @default(autoincrement())
+  userId    Int
+  user      User            @relation(fields: [userId], references: [userid])
+  artId     Int
+  art       Arts            @relation(fields: [artId], references: [id], onDelete: Cascade)
+  type      InteractionType
+  createdAt DateTime        @default(now())
+
+  @@index([userId, createdAt])
+  @@index([artId])
+}
+
+// Seller earnings are held for a while so buyers can be refunded if theft comes to light
+model EarningHold {
+  id        Int        @id @default(autoincrement())
+  sellerId  Int
+  seller    User       @relation("HoldSeller", fields: [sellerId], references: [userid])
+  orderId   Int        @unique
+  order     Order      @relation(fields: [orderId], references: [id])
+  amount    Float
+  releaseAt DateTime
+  status    HoldStatus @default(HELD)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
 }
 
 // Chat (for in-app communication):
@@ -148,4 +246,25 @@ enum artStatus {
   DRAFT
   SOLD
   REJECTED
+  UNDER_REVIEW // waiting for an admin (edited copy or found online)
+  DISPUTED     // frozen while an authorship claim is reviewed
+  REMOVED      // taken down after a claim was upheld
+}
+
+enum DisputeStatus {
+  OPEN
+  UPHELD
+  DISMISSED
+}
+
+enum InteractionType {
+  VIEW
+  CART
+  PURCHASE
+}
+
+enum HoldStatus {
+  HELD
+  RELEASED
+  REFUNDED
 }

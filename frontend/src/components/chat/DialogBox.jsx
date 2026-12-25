@@ -5,7 +5,7 @@ const DialogBox = ({ open, onClose, textMessage, setTextMessage, onSend }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white w-full max-w-md mx-4 rounded-2xl shadow-xl p-6 animate-fade-in">
+      <div className="glass w-full max-w-md mx-4 rounded-2xl shadow-xl p-6 animate-fade-in">
         <div className="mb-4">
           <h2 className="text-xl font-semibold text-gray-800">
             Send a Message

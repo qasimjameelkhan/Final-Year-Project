@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { listPublicArtists } from "../actions/usersAction";
-import defaultImage from "../images/albert-dera-ILip77SbmOE-unsplash.jpg";
 import { useNavigate } from "react-router-dom";
+import ArtistBadge from "./ArtistBadge";
+const defaultImage = "/default-avatar.png";
 
 const Artists = () => {
   const dispatch = useDispatch();
@@ -56,17 +57,29 @@ const Artists = () => {
         {publicArtists?.map((artist) => (
           <div key={artist.userid} className="artist-card">
             <div className="artist-image-container">
-              <img
-                src={artist.profileImage || defaultImage}
-                alt={artist.username}
-                className="artist-image"
-                onError={(e) => {
-                  e.target.src = defaultImage;
-                }}
-              />
+              {artist.profileImage ? (
+                <img
+                  src={artist.profileImage}
+                  alt={artist.username}
+                  className="artist-image"
+                  onError={(e) => {
+                    e.target.src = defaultImage;
+                  }}
+                />
+              ) : (
+                <div
+                  className="artist-monogram"
+                  aria-hidden="true"
+                  style={{ filter: `hue-rotate(${([...(artist.username || "")].reduce((h, c) => h + c.charCodeAt(0), 0) % 100) - 50}deg)` }}
+                >
+                  {(artist.username || "?").charAt(0).toUpperCase()}
+                </div>
+              )}
             </div>
             <div className="artist-info">
-              <h3 className="artist-name">{artist.username}</h3>
+              <h3 className="artist-name">
+                {artist.username} <ArtistBadge level={artist.trustLevel} compact />
+              </h3>
               <p className="artist-bio">
                 {artist.type === "ARTIST" ? "Artist" : "User"}
               </p>
@@ -148,6 +161,19 @@ const Artists = () => {
       )}
 
       <style jsx>{`
+        .artist-monogram {
+          position: absolute;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-family: var(--font-display);
+          font-size: 4.5rem;
+          font-weight: 500;
+          color: rgba(255, 255, 255, 0.92);
+          background:
+            radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45), transparent 55%),
+            linear-gradient(135deg, #8b74ff 0%, #6aa8ff 55%, #5fd3e6 100%);
+        }
         .artists-container {
           max-width: 1200px;
           margin: 0 auto;
@@ -156,14 +182,14 @@ const Artists = () => {
 
         .page-title {
           font-size: 2.5rem;
-          color: #333;
+          color: var(--ink);
           text-align: center;
           margin-bottom: 0.5rem;
         }
 
         .page-subtitle {
           font-size: 1.1rem;
-          color: #666;
+          color: var(--ink-soft);
           text-align: center;
           margin-bottom: 2rem;
         }
@@ -176,22 +202,22 @@ const Artists = () => {
         }
 
         .artist-card {
-          background: rgba(255, 255, 255, 0.95);
-          border-radius: 12px;
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-card);
           overflow: hidden;
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--shadow-soft);
           transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .artist-card:hover {
           transform: translateY(-5px);
-          box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--shadow-lift);
         }
 
         .artist-image-container {
           position: relative;
           padding-top: 100%;
-          background: #f3f4f6;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
 
         .artist-actions-buttons {
@@ -216,12 +242,12 @@ const Artists = () => {
 
         .artist-name {
           font-size: 1.5rem;
-          color: #333;
+          color: var(--ink);
           margin-bottom: 0.5rem;
         }
 
         .artist-bio {
-          color: #666;
+          color: var(--ink-soft);
           margin-bottom: 1rem;
           display: -webkit-box;
           -webkit-line-clamp: 3;
@@ -236,20 +262,20 @@ const Artists = () => {
         }
 
         .stat {
-          color: #666;
+          color: var(--ink-soft);
         }
 
         .stat strong {
-          color: #333;
+          color: var(--ink);
         }
 
         .portfolio-button {
           width: 100%;
           padding: 0.75rem;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background: var(--prism);
           color: white;
           border: none;
-          border-radius: 8px;
+          border-radius: var(--r-control);
           font-weight: 500;
           cursor: pointer;
           transition: all 0.3s ease;
@@ -257,7 +283,7 @@ const Artists = () => {
 
         .portfolio-button:hover {
           transform: translateY(-2px);
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--shadow-soft);
         }
 
         .portfolio-modal {
@@ -266,7 +292,7 @@ const Artists = () => {
           left: 0;
           right: 0;
           bottom: 0;
-          background: rgba(0, 0, 0, 0.8);
+          background: rgba(23, 25, 51, 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
           display: flex;
           justify-content: center;
           align-items: center;
@@ -275,36 +301,36 @@ const Artists = () => {
         }
 
         .portfolio-content {
-          background: white;
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
           padding: 2rem;
-          border-radius: 16px;
+          border-radius: var(--r-card);
           max-width: 90%;
           max-height: 90vh;
           overflow-y: auto;
           position: relative;
-          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+          box-shadow: var(--shadow-lift);
         }
 
         .portfolio-header {
           text-align: center;
           margin-bottom: 2rem;
           padding-bottom: 1rem;
-          border-bottom: 1px solid #eee;
+          border-bottom: 1px solid var(--line);
         }
 
         .portfolio-header h2 {
           font-size: 2rem;
-          color: #333;
+          color: var(--ink);
           margin-bottom: 0.5rem;
         }
 
         .artist-type {
-          color: #666;
+          color: var(--ink-soft);
           font-size: 1.1rem;
         }
 
         .verified-badge {
-          background: #10b981;
+          background: var(--success);
           color: white;
           padding: 0.25rem 0.75rem;
           border-radius: 20px;
@@ -320,10 +346,10 @@ const Artists = () => {
         }
 
         .portfolio-item {
-          background: #f9fafb;
-          border-radius: 12px;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-card);
           overflow: hidden;
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--shadow-soft);
           transition: transform 0.3s ease;
         }
 
@@ -334,7 +360,7 @@ const Artists = () => {
         .portfolio-image-container {
           position: relative;
           padding-top: 75%;
-          background: #f3f4f6;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
 
         .portfolio-image-container img {
@@ -351,20 +377,20 @@ const Artists = () => {
         }
 
         .portfolio-item-info h4 {
-          color: #333;
+          color: var(--ink);
           margin-bottom: 0.5rem;
           font-size: 1.1rem;
         }
 
         .portfolio-item-info p {
-          color: #666;
+          color: var(--ink-soft);
           font-size: 0.9rem;
         }
 
         .no-portfolio {
           text-align: center;
           padding: 2rem;
-          color: #666;
+          color: var(--ink-soft);
           grid-column: 1 / -1;
         }
 
@@ -376,7 +402,7 @@ const Artists = () => {
           border: none;
           font-size: 1.5rem;
           cursor: pointer;
-          color: #666;
+          color: var(--ink-soft);
           width: 40px;
           height: 40px;
           display: flex;
@@ -387,8 +413,8 @@ const Artists = () => {
         }
 
         .close-button:hover {
-          background: #f3f4f6;
-          color: #333;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          color: var(--ink);
         }
 
         .loading-container {
@@ -403,7 +429,7 @@ const Artists = () => {
           width: 40px;
           height: 40px;
           border: 4px solid #f3f3f3;
-          border-top: 4px solid #3498db;
+          border-top: 4px solid var(--accent);
           border-radius: 50%;
           animation: spin 1s linear infinite;
           margin-bottom: 1rem;
@@ -421,9 +447,9 @@ const Artists = () => {
         .error-container {
           text-align: center;
           padding: 2rem;
-          color: #dc2626;
-          background: #fee2e2;
-          border-radius: 8px;
+          color: var(--danger);
+          background: var(--danger-soft);
+          border-radius: var(--r-control);
           margin: 2rem auto;
           max-width: 600px;
         }

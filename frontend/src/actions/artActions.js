@@ -46,11 +46,14 @@ export const createArt = (artData) => async (dispatch) => {
       type: ART_CREATE_SUCCESS,
       payload: data.art,
     });
+    return { ok: true };
   } catch (error) {
+    const message = error.response?.data?.message || error.message;
     dispatch({
       type: ART_CREATE_FAIL,
-      payload: error.response?.data?.message || error.message,
+      payload: message,
     });
+    return { ok: false, message };
   }
 };
 
@@ -78,11 +81,14 @@ export const updateArt = (id, artData) => async (dispatch) => {
       type: ART_UPDATE_SUCCESS,
       payload: data.art,
     });
+    return { ok: true };
   } catch (error) {
+    const message = error.response?.data?.message || error.message;
     dispatch({
       type: ART_UPDATE_FAIL,
-      payload: error.response?.data?.message || error.message,
+      payload: message,
     });
+    return { ok: false, message };
   }
 };
 

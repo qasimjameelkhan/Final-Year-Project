@@ -11,32 +11,32 @@ const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY);
 const appearance = {
   theme: "stripe",
   variables: {
-    colorPrimary: "#4F46E5",
+    colorPrimary: "#6B4EFF",
     colorBackground: "#ffffff",
-    colorText: "#1F2937",
-    colorDanger: "#EF4444",
+    colorText: "#171933",
+    colorDanger: "#E2445C",
     fontFamily:
       'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     spacingUnit: "4px",
-    borderRadius: "8px",
+    borderRadius: "14px",
     fontSizeBase: "16px",
   },
   rules: {
     ".Input": {
-      border: "1px solid #E5E7EB",
-      boxShadow: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      border: "1px solid var(--line)",
+      boxShadow: "var(--shadow-soft)",
       padding: "12px",
     },
     ".Input:focus": {
-      border: "2px solid #4F46E5",
+      border: "2px solid var(--accent)",
       boxShadow:
-        "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "var(--shadow-soft)",
     },
     ".Label": {
       fontWeight: "500",
     },
     ".Error": {
-      color: "#EF4444",
+      color: "var(--danger)",
       marginTop: "2px",
     },
   },
@@ -86,7 +86,7 @@ const WalletWrapper = () => {
           }
           .error-content {
             text-align: center;
-            color: #ef4444;
+            color: var(--danger);
           }
           .error-title {
             font-size: 1.25rem;
@@ -125,7 +125,7 @@ const WalletWrapper = () => {
       <style jsx>{`
         .wallet-wrapper {
           min-height: 100vh;
-          background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
       `}</style>
     </div>

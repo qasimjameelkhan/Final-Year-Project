@@ -156,7 +156,7 @@ const Cart = () => {
 
         h2 {
           margin-bottom: 2rem;
-          color: #333;
+          color: var(--ink);
         }
 
         .empty-cart {
@@ -166,22 +166,22 @@ const Cart = () => {
 
         .empty-cart p {
           font-size: 1.2rem;
-          color: #666;
+          color: var(--ink-soft);
           margin-bottom: 1rem;
         }
 
         .continue-shopping {
           display: inline-block;
           padding: 0.8rem 1.5rem;
-          background-color: #007bff;
+          background-color: var(--accent);
           color: white;
           text-decoration: none;
-          border-radius: 4px;
+          border-radius: 10px;
           transition: background-color 0.3s;
         }
 
         .continue-shopping:hover {
-          background-color: #0056b3;
+          background-color: var(--accent-deep);
         }
 
         .cart-items {
@@ -195,15 +195,15 @@ const Cart = () => {
           grid-template-columns: 150px 1fr;
           gap: 1rem;
           padding: 1rem;
-          border: 1px solid #ddd;
-          border-radius: 8px;
+          border: 1px solid var(--line);
+          border-radius: var(--r-control);
         }
 
         .item-image img {
           width: 100%;
           height: 150px;
           object-fit: cover;
-          border-radius: 4px;
+          border-radius: 10px;
         }
 
         .item-details {
@@ -214,17 +214,17 @@ const Cart = () => {
 
         .item-details h3 {
           margin: 0;
-          color: #333;
+          color: var(--ink);
         }
 
         .artist {
-          color: #666;
+          color: var(--ink-soft);
           font-size: 0.9rem;
         }
 
         .price {
           font-weight: bold;
-          color: #007bff;
+          color: var(--accent);
         }
 
         .quantity-controls {
@@ -235,34 +235,34 @@ const Cart = () => {
 
         .quantity-controls button {
           padding: 0.3rem 0.6rem;
-          border: 1px solid #ddd;
-          background: white;
+          border: 1px solid var(--line);
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
           cursor: pointer;
-          border-radius: 4px;
+          border-radius: 10px;
         }
 
         .quantity-controls button:hover {
-          background: #f5f5f5;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
 
         .remove-btn {
           padding: 0.5rem 1rem;
-          background-color: #dc3545;
+          background-color: var(--danger);
           color: white;
           border: none;
-          border-radius: 4px;
+          border-radius: 10px;
           cursor: pointer;
           width: fit-content;
         }
 
         .remove-btn:hover {
-          background-color: #c82333;
+          background-color: var(--danger);
         }
 
         .cart-summary {
-          background: #f8f9fa;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
           padding: 1.5rem;
-          border-radius: 8px;
+          border-radius: var(--r-control);
         }
 
         .cart-summary h3 {
@@ -281,7 +281,7 @@ const Cart = () => {
           font-size: 1.2rem;
           margin-top: 1rem;
           padding-top: 1rem;
-          border-top: 1px solid #ddd;
+          border-top: 1px solid var(--line);
         }
 
         .cart-actions {
@@ -292,10 +292,10 @@ const Cart = () => {
 
         .clear-cart {
           padding: 0.8rem 1.5rem;
-          background-color: #6c757d;
+          background-color: var(--ink-soft);
           color: white;
           border: none;
-          border-radius: 4px;
+          border-radius: 10px;
           cursor: pointer;
         }
 
@@ -306,28 +306,28 @@ const Cart = () => {
         .checkout-btn {
           flex: 1;
           padding: 0.8rem 1.5rem;
-          background-color: #28a745;
+          background-color: var(--success);
           color: white;
           text-decoration: none;
           text-align: center;
-          border-radius: 4px;
+          border-radius: 10px;
         }
 
         .checkout-btn:hover {
-          background-color: #218838;
+          background-color: var(--success);
         }
 
         .loading {
           text-align: center;
           padding: 2rem;
           font-size: 1.2rem;
-          color: #666;
+          color: var(--ink-soft);
         }
 
         .error {
           text-align: center;
           padding: 2rem;
-          color: #dc3545;
+          color: var(--danger);
           font-size: 1.2rem;
         }
       `}</style>

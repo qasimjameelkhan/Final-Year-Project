@@ -11,16 +11,16 @@ const CARD_ELEMENT_OPTIONS = {
     base: {
       fontSize: "16px",
       fontWeight: "500",
-      color: "#1F2937",
+      color: "var(--ink)",
       "::placeholder": {
-        color: "#6B7280",
+        color: "var(--ink-soft)",
       },
       ":-webkit-autofill": {
-        color: "#1F2937",
+        color: "var(--ink)",
       },
     },
     invalid: {
-      color: "#EF4444",
+      color: "var(--danger)",
       iconColor: "#EF4444",
     },
   },
@@ -147,16 +147,15 @@ const AddFundsForm = () => {
       <style jsx>{`
         .form-container {
           padding: 2rem;
-          background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
-          border-radius: 1rem;
-          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-            0 2px 4px -1px rgba(0, 0, 0, 0.06);
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-card);
+          box-shadow: var(--shadow-soft);
         }
 
         .form-title {
           font-size: 1.5rem;
           font-weight: 700;
-          color: #111827;
+          color: var(--ink);
           margin-bottom: 2rem;
         }
 
@@ -175,7 +174,7 @@ const AddFundsForm = () => {
         .label {
           font-size: 0.875rem;
           font-weight: 500;
-          color: #111827;
+          color: var(--ink);
         }
 
         .input-container {
@@ -187,7 +186,7 @@ const AddFundsForm = () => {
         .currency-symbol,
         .currency-code {
           position: absolute;
-          color: #6b7280;
+          color: var(--ink-soft);
           font-size: 1.125rem;
           pointer-events: none;
         }
@@ -204,34 +203,34 @@ const AddFundsForm = () => {
           width: 100%;
           padding: 0.75rem 3rem;
           font-size: 1.125rem;
-          border: 1px solid #e5e7eb;
-          border-radius: 0.5rem;
+          border: 1px solid var(--line);
+          border-radius: var(--r-control);
           transition: all 0.2s;
-          background: white;
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
 
         .amount-input:focus {
           outline: none;
-          border-color: #4f46e5;
-          box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+          border-color: var(--accent);
+          box-shadow: var(--shadow-soft);
         }
 
         .amount-input:disabled {
-          background-color: #f3f4f6;
+          background-color: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
           cursor: not-allowed;
         }
 
         .card-element-container {
           padding: 1rem;
-          background: white;
-          border: 1px solid #e5e7eb;
-          border-radius: 0.5rem;
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border: 1px solid var(--line);
+          border-radius: var(--r-control);
           transition: all 0.2s;
         }
 
         .card-element-container:focus-within {
-          border-color: #4f46e5;
-          box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+          border-color: var(--accent);
+          box-shadow: var(--shadow-soft);
         }
 
         .submit-button {
@@ -239,19 +238,19 @@ const AddFundsForm = () => {
           font-size: 0.875rem;
           font-weight: 500;
           color: white;
-          background-color: #4f46e5;
+          background-color: var(--accent);
           border: none;
-          border-radius: 0.5rem;
+          border-radius: var(--r-control);
           cursor: pointer;
           transition: all 0.2s;
         }
 
         .submit-button:hover:not(:disabled) {
-          background-color: #4338ca;
+          background-color: var(--accent-deep);
         }
 
         .submit-button:disabled {
-          background-color: #9ca3af;
+          background-color: var(--ink-soft);
           cursor: not-allowed;
         }
 

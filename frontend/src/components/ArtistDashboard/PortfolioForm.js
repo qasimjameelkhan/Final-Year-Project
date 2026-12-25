@@ -147,9 +147,9 @@ const PortfolioForm = ({ portfolio = null, onClose }) => {
           max-width: 600px;
           margin: 0 auto;
           padding: 20px;
-          background: white;
-          border-radius: 8px;
-          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-control);
+          box-shadow: var(--shadow-soft);
         }
 
         .portfolio-form {
@@ -166,14 +166,14 @@ const PortfolioForm = ({ portfolio = null, onClose }) => {
 
         label {
           font-weight: 600;
-          color: #333;
+          color: var(--ink);
         }
 
         input[type="text"],
         textarea {
           padding: 10px;
-          border: 1px solid #ddd;
-          border-radius: 4px;
+          border: 1px solid var(--line);
+          border-radius: 10px;
           font-size: 16px;
         }
 
@@ -194,7 +194,7 @@ const PortfolioForm = ({ portfolio = null, onClose }) => {
           max-width: 100%;
           max-height: 200px;
           object-fit: contain;
-          border-radius: 4px;
+          border-radius: 10px;
         }
 
         .form-actions {
@@ -208,19 +208,19 @@ const PortfolioForm = ({ portfolio = null, onClose }) => {
         .btn-submit {
           padding: 10px 20px;
           border: none;
-          border-radius: 4px;
+          border-radius: 10px;
           cursor: pointer;
           font-weight: 600;
           transition: all 0.3s ease;
         }
 
         .btn-cancel {
-          background: #f1f1f1;
-          color: #333;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          color: var(--ink);
         }
 
         .btn-submit {
-          background: #4caf50;
+          background: var(--prism);
           color: white;
         }
 
@@ -234,7 +234,7 @@ const PortfolioForm = ({ portfolio = null, onClose }) => {
         }
 
         .btn-submit:hover:not(:disabled) {
-          background: #45a049;
+          background: var(--accent-deep);
         }
       `}</style>
     </div>

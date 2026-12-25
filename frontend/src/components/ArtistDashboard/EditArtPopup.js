@@ -49,8 +49,12 @@ const EditArtPopup = ({ art, onClose }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await dispatch(updateArt(art.id, formData));
-      toast.success("Artwork updated successfully");
+      const result = await dispatch(updateArt(art.id, formData));
+      if (!result?.ok) {
+        toast.error(result?.message || "Failed to update artwork");
+        return;
+      }
+      toast.success("Artwork updated");
       onClose();
     } catch (err) {
       toast.error("Failed to update artwork");
@@ -176,7 +180,7 @@ const EditArtPopup = ({ art, onClose }) => {
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(23, 25, 51, 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -184,13 +188,13 @@ const EditArtPopup = ({ art, onClose }) => {
           }
 
           .edit-popup {
-            background: white;
-            border-radius: 8px;
+            background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+            border-radius: var(--r-control);
             width: 90%;
             max-width: 600px;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow-soft);
           }
 
           .popup-header {
@@ -198,13 +202,13 @@ const EditArtPopup = ({ art, onClose }) => {
             justify-content: space-between;
             align-items: center;
             padding: 1rem;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--line);
           }
 
           .popup-header h2 {
             margin: 0;
             font-size: 1.5rem;
-            color: #333;
+            color: var(--ink);
           }
 
           .close-btn {
@@ -212,7 +216,7 @@ const EditArtPopup = ({ art, onClose }) => {
             border: none;
             font-size: 1.5rem;
             cursor: pointer;
-            color: #666;
+            color: var(--ink-soft);
           }
 
           .edit-form {
@@ -232,7 +236,7 @@ const EditArtPopup = ({ art, onClose }) => {
           label {
             display: block;
             margin-bottom: 0.5rem;
-            color: #333;
+            color: var(--ink);
             font-weight: 500;
           }
 
@@ -241,8 +245,8 @@ const EditArtPopup = ({ art, onClose }) => {
           select {
             width: 100%;
             padding: 0.5rem;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
             font-size: 1rem;
           }
 
@@ -263,7 +267,7 @@ const EditArtPopup = ({ art, onClose }) => {
             max-width: 100%;
             max-height: 200px;
             object-fit: contain;
-            border-radius: 4px;
+            border-radius: 10px;
           }
 
           .form-actions {
@@ -276,29 +280,29 @@ const EditArtPopup = ({ art, onClose }) => {
           .cancel-btn,
           .save-btn {
             padding: 0.5rem 1rem;
-            border-radius: 4px;
+            border-radius: 10px;
             font-weight: 500;
             cursor: pointer;
           }
 
           .cancel-btn {
-            background: #f3f4f6;
-            color: #333;
-            border: 1px solid #ddd;
+            background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+            color: var(--ink);
+            border: 1px solid var(--line);
           }
 
           .save-btn {
-            background: #4a90e2;
+            background: var(--prism);
             color: white;
             border: none;
           }
 
           .cancel-btn:hover {
-            background: #e5e7eb;
+            background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
           }
 
           .save-btn:hover {
-            background: #357abd;
+            background: var(--accent-deep);
           }
         `}</style>
       </div>

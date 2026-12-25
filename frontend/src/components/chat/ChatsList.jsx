@@ -132,7 +132,7 @@ const ChatsList = () => {
     <div className="w-full h-full border rounded-lg overflow-y-auto">
       <div className="flex flex-col h-36 px-3 py-4 space-y-8">
         <p className="text-2xl font-semibold">Chats</p>
-        <div className="border-1 flex flex-row rounded-lg px-2 py-2 gap-3 bg-white border-grey-300 p-2">
+        <div className="border-1 flex flex-row rounded-lg px-2 py-2 gap-3 glass border-grey-300 p-2">
           <Search className="text-gray-500" />
           <input
             className="outline-none border-none bg-transparent w-full"

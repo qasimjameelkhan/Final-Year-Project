@@ -1,14 +1,23 @@
 const errorHandler = require("../utils/errorHandler");
 const catchAsyncError = require("../middleware/catchAsyncError");
 const { PrismaClient } = require("@prisma/client");
+const { recordSaleOnChain } = require("../utils/blockchain");
+const { createHold } = require("../utils/earnings");
+const { trackInteraction } = require("../utils/recommender");
 
 const prisma = new PrismaClient();
 
 // Create a new order
 const createOrder = catchAsyncError(async (req, res, next) => {
   try {
-    const { artId, quantity = 1 } = req.body;
+    const { quantity = 1 } = req.body;
+    const artId = parseInt(req.body.artId);
     const userId = req.user.userid;
+
+    // Only buyer accounts can buy (artists sell, admins manage)
+    if (req.user.type !== "BUYER") {
+      return next(new errorHandler("Only buyer accounts can buy artwork", 403));
+    }
 
     // Get art details
     const art = await prisma.arts.findUnique({
@@ -18,6 +27,12 @@ const createOrder = catchAsyncError(async (req, res, next) => {
 
     if (!art) {
       return next(new errorHandler("Art not found", 404));
+    }
+    if (art.status !== "LIVE") {
+      return next(new errorHandler("This artwork is not available for sale", 409));
+    }
+    if (art.userId === userId) {
+      return next(new errorHandler("You cannot buy your own artwork", 400));
     }
 
     // Get buyer's wallet
@@ -59,12 +74,12 @@ const createOrder = catchAsyncError(async (req, res, next) => {
       });
 
       // 3. Get seller's wallet
-      const sellerWallet = await tx.wallet.findUnique({
+      let sellerWallet = await tx.wallet.findUnique({
         where: { userId: art.user.userid },
       });
 
       if (!sellerWallet) {
-        await tx.wallet.create({
+        sellerWallet = await tx.wallet.create({
           data: {
             amount: 0,
             userId: art.user.userid,
@@ -72,11 +87,9 @@ const createOrder = catchAsyncError(async (req, res, next) => {
         });
       }
 
-      // 4. Add amount to seller's wallet
-      await tx.wallet.update({
-        where: { id: sellerWallet.id },
-        data: { amount: sellerWallet.amount + sellerAmount },
-      });
+      // 4. Hold the seller's earnings (paid into their wallet after the hold period,
+      //    so the buyer can be refunded if the artwork turns out to be stolen)
+      await createHold(tx, { sellerId: art.user.userid, orderId: order.id, amount: sellerAmount });
 
       // 5. Create transaction record for buyer
       await tx.transaction.create({
@@ -104,6 +117,12 @@ const createOrder = catchAsyncError(async (req, res, next) => {
 
       return order;
     });
+
+    trackInteraction(userId, artId, "PURCHASE");
+    require("../utils/artistVerification").refreshTrust(art.userId).catch(() => {});
+
+    // Record the change of ownership on the blockchain (runs in the background)
+    recordSaleOnChain(artId, userId).catch((e) => console.error("[blockchain]", e.message));
 
     res.status(201).json({
       success: true,

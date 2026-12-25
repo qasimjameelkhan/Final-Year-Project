@@ -4,6 +4,7 @@ const generatedToken = require("../utils/jwtToken");
 const setTokenCookie = require("../utils/sendToken");
 const bcrypt = require("bcryptjs");
 const { PrismaClient } = require("@prisma/client");
+const { safeUser, PUBLIC_USER_SELECT } = require("../utils/safeUser");
 
 const prisma = new PrismaClient();
 
@@ -19,7 +20,7 @@ const resgisterUser = catchAsyncError(async (req, res, next) => {
       where: { username },
     });
 
-    if (emails !== null && userNames !== null) {
+    if (emails !== null || userNames !== null) {
       return next(
         new errorHandler("User with email or username already exists", 401)
       );
@@ -45,7 +46,14 @@ const resgisterUser = catchAsyncError(async (req, res, next) => {
       data: userData,
     });
 
-    const token = generatedToken(user.userid, user.email, user.username);
+    const token = generatedToken(user.userid, user.email, user.username, user.type);
+
+    // Artists are checked automatically (portfolio images, trust score) in the background
+    if (user.type === "ARTIST") {
+      require("../utils/artistVerification")
+        .verifyArtist(user.userid)
+        .catch((e) => console.error("[verification]", e.message));
+    }
     setTokenCookie(res, token);
 
     console.log("User created successfully");
@@ -53,7 +61,7 @@ const resgisterUser = catchAsyncError(async (req, res, next) => {
     res.status(201).json({
       success: true,
       message: "Account created successfully",
-      user: user,
+      user: safeUser(user),
       token,
     });
   } catch (error) {
@@ -79,6 +87,10 @@ const loginUser = catchAsyncError(async (req, res, next) => {
       return next(new errorHandler("Invalid Password", 400));
     }
 
+    if (user.isBlocked) {
+      return next(new errorHandler("Your account has been blocked. Contact support if you think this is a mistake.", 403));
+    }
+
     const token = generatedToken(
       user.userid,
       user.email,
@@ -88,7 +100,7 @@ const loginUser = catchAsyncError(async (req, res, next) => {
     setTokenCookie(res, token);
 
     const userData = {
-      ...user,
+      ...safeUser(user),
       profileImage: user.images
         ? `${process.env.API_URL}/Images/${JSON.parse(user.images)}`
         : null,

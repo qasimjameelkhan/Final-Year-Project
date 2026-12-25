@@ -88,14 +88,14 @@ const BuyerDashboard = () => {
         }
 
         h2 {
-          color: #333;
+          color: var(--ink);
           font-size: 1.8rem;
         }
 
         .wallet-info {
-          background: #f8f9fa;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
           padding: 0.8rem 1.5rem;
-          border-radius: 8px;
+          border-radius: var(--r-control);
           display: flex;
           align-items: center;
           gap: 1rem;
@@ -103,7 +103,7 @@ const BuyerDashboard = () => {
 
         .balance {
           font-weight: bold;
-          color: #28a745;
+          color: var(--success);
           font-size: 1.2rem;
         }
 
@@ -112,7 +112,7 @@ const BuyerDashboard = () => {
         }
 
         h3 {
-          color: #333;
+          color: var(--ink);
           margin-bottom: 1.5rem;
           font-size: 1.5rem;
         }
@@ -124,9 +124,9 @@ const BuyerDashboard = () => {
         }
 
         .purchase-card {
-          background: white;
-          border-radius: 12px;
-          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-card);
+          box-shadow: var(--shadow-soft);
           overflow: hidden;
           transition: transform 0.3s ease;
         }
@@ -152,13 +152,13 @@ const BuyerDashboard = () => {
         }
 
         h4 {
-          color: #333;
+          color: var(--ink);
           margin-bottom: 0.5rem;
           font-size: 1.2rem;
         }
 
         .artist {
-          color: #666;
+          color: var(--ink-soft);
           margin-bottom: 1rem;
         }
 
@@ -171,57 +171,57 @@ const BuyerDashboard = () => {
         .info-item {
           display: flex;
           justify-content: space-between;
-          color: #666;
+          color: var(--ink-soft);
         }
 
         .status {
           padding: 0.2rem 0.5rem;
-          border-radius: 4px;
+          border-radius: 10px;
           font-size: 0.9rem;
           font-weight: 500;
         }
 
         .status.completed {
-          background: #d4edda;
-          color: #155724;
+          background: var(--success-soft);
+          color: var(--success);
         }
 
         .status.pending {
-          background: #fff3cd;
-          color: #856404;
+          background: var(--warn-soft);
+          color: var(--warn-ink);
         }
 
         .status.cancelled {
-          background: #f8d7da;
-          color: #721c24;
+          background: var(--danger-soft);
+          color: var(--danger);
         }
 
         .no-purchases {
           text-align: center;
           padding: 3rem;
-          background: #f8f9fa;
-          border-radius: 12px;
+          background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-card);
         }
 
         .browse-btn {
           display: inline-block;
           margin-top: 1rem;
           padding: 0.8rem 1.5rem;
-          background: #007bff;
+          background: var(--prism);
           color: white;
           text-decoration: none;
-          border-radius: 6px;
+          border-radius: 10px;
           transition: background 0.3s ease;
         }
 
         .browse-btn:hover {
-          background: #0056b3;
+          background: var(--accent-deep);
         }
 
         .loading {
           text-align: center;
           padding: 2rem;
-          color: #666;
+          color: var(--ink-soft);
         }
       `}</style>
     </div>

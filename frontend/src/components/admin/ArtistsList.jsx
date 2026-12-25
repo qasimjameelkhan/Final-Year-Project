@@ -28,10 +28,9 @@ const ArtistsList = () => {
           id: id,
           status: newStatus === "true" ? true : false,
         };
-        const res = await axios.post(
-          `http://192.168.18.8:4000/api/v1/update-artists`,
-          formData
-        );
+        const res = await axios.post(`/api/v1/update-artists`, formData, {
+          withCredentials: true,
+        });
         console.log("res", res);
         if (res.status === 200) {
           alert("Status updated successfully!");
@@ -139,7 +138,7 @@ const ArtistsList = () => {
             .main-content {
               flex: 1;
               margin-left: 250px;
-              background: #f8f9fa;
+              background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
               min-height: 100vh;
             }
 
@@ -148,23 +147,23 @@ const ArtistsList = () => {
             }
 
             h1 {
-              color: #333;
+              color: var(--ink);
               margin-bottom: 1.5rem;
               font-size: 1.5rem;
             }
 
             .error-message {
-              color: #dc3545;
+              color: var(--danger);
               margin-bottom: 1rem;
               padding: 0.5rem;
-              background: #f8d7da;
-              border-radius: 4px;
+              background: var(--danger-soft);
+              border-radius: 10px;
             }
 
             .table-container {
-              background: white;
-              border-radius: 8px;
-              box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+              background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+              border-radius: var(--r-control);
+              box-shadow: var(--shadow-soft);
               overflow-x: auto;
             }
 
@@ -177,17 +176,17 @@ const ArtistsList = () => {
             .artists-table td {
               padding: 1rem;
               text-align: left;
-              border-bottom: 1px solid #eee;
+              border-bottom: 1px solid var(--line);
             }
 
             .artists-table th {
-              background-color: #f8f9fa;
+              background-color: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
               font-weight: 600;
-              color: #495057;
+              color: var(--ink);
             }
 
             .artists-table tr:hover {
-              background-color: #f8f9fa;
+              background-color: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
             }
 
             .status-badge {
@@ -198,44 +197,44 @@ const ArtistsList = () => {
             }
 
             .status-badge.verified {
-              background-color: #d4edda;
-              color: #155724;
+              background-color: var(--success-soft);
+              color: var(--success);
             }
 
             .status-badge.unverified {
-              background-color: #f8d7da;
-              color: #721c24;
+              background-color: var(--danger-soft);
+              color: var(--danger);
             }
 
             .pdf-button {
               padding: 0.5rem 1rem;
-              background-color: #007bff;
+              background-color: var(--accent);
               color: white;
               border: none;
-              border-radius: 4px;
+              border-radius: 10px;
               cursor: pointer;
               transition: all 0.3s ease;
             }
 
             .pdf-button:hover {
-              background-color: #0056b3;
+              background-color: var(--accent-deep);
             }
 
             .status-select {
               padding: 0.5rem;
-              border: 1px solid #ddd;
-              border-radius: 4px;
-              background-color: white;
+              border: 1px solid var(--line);
+              border-radius: 10px;
+              background-color: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
               cursor: pointer;
             }
 
             .no-data {
               text-align: center;
-              color: #6c757d;
+              color: var(--ink-soft);
               padding: 2rem;
-              background: white;
-              border-radius: 8px;
-              box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+              background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+              border-radius: var(--r-control);
+              box-shadow: var(--shadow-soft);
             }
 
             @media (max-width: 768px) {

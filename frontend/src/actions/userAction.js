@@ -26,17 +26,21 @@ export const register = (formData) => async (dispatch) => {
   try {
     dispatch({ type: REGISTER_USER_REQUEST });
 
-    console.log("formData", formData);
     const config = { headers: { "Content-Type": "multipart/form-data" } };
 
-    const { data } = await axios.post(`/api/v1/register`, formData, config);
+    await axios.post(`/api/v1/register`, formData, config);
+    // The server logs new users in, but we send them to the log-in form instead,
+    // so clear that cookie first.
+    await axios.get(`/api/v1/logout`).catch(() => {});
 
     dispatch({ type: REGISTER_USER_SUCCESS });
+    return true;
   } catch (error) {
     dispatch({
       type: REGISTER_USER_FAIL,
-      payload: error.response.data.message,
+      payload: error.response?.data?.message || "Sign-up failed. Check your details and try again.",
     });
+    return false;
   }
 };
 
@@ -51,8 +55,13 @@ export const login = (formData) => async (dispatch) => {
     const { data } = await axios.post(`/api/v1/loggedIn`, formData, config);
 
     dispatch({ type: LOGIN_SUCCESS, payload: data.user });
+    return true;
   } catch (error) {
-    dispatch({ type: LOGIN_FAIL, payload: error.response.data.message });
+    dispatch({
+      type: LOGIN_FAIL,
+      payload: error.response?.data?.message || "Log-in failed. Check your email and password.",
+    });
+    return false;
   }
 };
 

@@ -9,6 +9,7 @@ import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import Loader from "../Loader";
 import MetaData from "../MetaData";
+import PendingEarnings from "./PendingEarnings";
 
 const Wallet = () => {
   const dispatch = useDispatch();
@@ -80,6 +81,8 @@ const Wallet = () => {
                 </div>
               </div>
             </div>
+
+            <PendingEarnings />
 
             {/* Transaction History */}
             <div className="transactions-card">
@@ -196,7 +199,7 @@ const Wallet = () => {
       <style jsx>{`
         .wallet-container {
           min-height: 100vh;
-          background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
 
         .wallet-content {
@@ -213,14 +216,14 @@ const Wallet = () => {
         .header h1 {
           font-size: 36px;
           font-weight: 800;
-          color: #111827;
+          color: var(--ink);
           letter-spacing: -0.025em;
         }
 
         .header p {
           margin-top: 16px;
           font-size: 16px;
-          color: #6b7280;
+          color: var(--ink-soft);
         }
 
         .wallet-sections {
@@ -230,9 +233,9 @@ const Wallet = () => {
 
         .balance-card,
         .transactions-card {
-          background: white;
-          border-radius: 16px;
-          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+          background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+          border-radius: var(--r-card);
+          box-shadow: var(--shadow-lift);
           margin-bottom: 32px;
           overflow: hidden;
         }
@@ -252,19 +255,19 @@ const Wallet = () => {
         .balance-header h2 {
           font-size: 20px;
           font-weight: 600;
-          color: #111827;
+          color: var(--ink);
         }
 
         .balance-header p {
           margin-top: 4px;
           font-size: 14px;
-          color: #6b7280;
+          color: var(--ink-soft);
         }
 
         .amount {
           font-size: 36px;
           font-weight: 700;
-          color: #4f46e5;
+          color: var(--accent);
           margin-bottom: 16px;
         }
 
@@ -272,16 +275,16 @@ const Wallet = () => {
           display: inline-flex;
           align-items: center;
           padding: 8px 16px;
-          background-color: #4f46e5;
+          background-color: var(--accent);
           color: white;
-          border-radius: 8px;
+          border-radius: var(--r-control);
           font-size: 14px;
           font-weight: 500;
           transition: background-color 0.2s;
         }
 
         .add-funds-button:hover {
-          background-color: #4338ca;
+          background-color: var(--accent-deep);
         }
 
         .plus-icon {
@@ -300,12 +303,12 @@ const Wallet = () => {
         .transactions-header h2 {
           font-size: 20px;
           font-weight: 600;
-          color: #111827;
+          color: var(--ink);
         }
 
         .transactions-header p {
           font-size: 14px;
-          color: #6b7280;
+          color: var(--ink-soft);
         }
 
         .table-container {
@@ -322,29 +325,29 @@ const Wallet = () => {
           text-align: left;
           font-size: 12px;
           font-weight: 500;
-          color: #6b7280;
+          color: var(--ink-soft);
           text-transform: uppercase;
-          background-color: #f9fafb;
+          background-color: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
 
         td {
           padding: 16px 24px;
           font-size: 14px;
-          color: #111827;
-          border-bottom: 1px solid #e5e7eb;
+          color: var(--ink);
+          border-bottom: 1px solid var(--line);
         }
 
         tr:hover {
-          background-color: #f9fafb;
+          background-color: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
         }
 
         .amount-positive {
-          color: #059669;
+          color: var(--success);
           font-weight: 500;
         }
 
         .amount-negative {
-          color: #dc2626;
+          color: var(--danger);
           font-weight: 500;
         }
 
@@ -364,12 +367,12 @@ const Wallet = () => {
         }
 
         .deposit {
-          background-color: #d1fae5;
-          color: #065f46;
+          background-color: var(--success-soft);
+          color: var(--success);
         }
 
         .transfer {
-          background-color: #dbeafe;
+          background-color: var(--accent-soft);
           color: #1e40af;
         }
 
@@ -382,28 +385,28 @@ const Wallet = () => {
           width: 48px;
           height: 48px;
           margin: 0 auto;
-          color: #9ca3af;
+          color: var(--ink-soft);
         }
 
         .empty-state p {
           margin-top: 16px;
-          color: #6b7280;
+          color: var(--ink-soft);
         }
 
         .add-first-funds {
           display: inline-block;
           margin-top: 16px;
           padding: 8px 16px;
-          background-color: #e0e7ff;
-          color: #4f46e5;
-          border-radius: 8px;
+          background-color: var(--accent-soft);
+          color: var(--accent);
+          border-radius: var(--r-control);
           font-size: 14px;
           font-weight: 500;
           transition: background-color 0.2s;
         }
 
         .add-first-funds:hover {
-          background-color: #c7d2fe;
+          background-color: var(--accent-soft);
         }
 
         .loader-container {

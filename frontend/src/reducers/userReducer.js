@@ -39,8 +39,10 @@ export const userReducer = (state = initialState, action) => {
 
     case REGISTER_USER_SUCCESS:
       return {
-        loading: true,
+        ...state,
+        loading: false,
         isAuthenticated: false,
+        user: null,
       };
 
     case LOGIN_SUCCESS:

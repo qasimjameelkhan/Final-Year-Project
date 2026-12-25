@@ -16,6 +16,7 @@ import {
   Legend,
 } from "chart.js";
 import SideBar from "./SideBar";
+import { FiDollarSign, FiPercent, FiFeather, FiRepeat } from "react-icons/fi";
 import Loader from "../Loader";
 
 ChartJS.register(
@@ -86,7 +87,7 @@ const Dashboard = () => {
               <div className="summary-cards">
                 <div className="card">
                   <div className="card-icon total-sales">
-                    <i className="fas fa-dollar-sign"></i>
+                    <FiDollarSign aria-hidden="true" />
                   </div>
                   <div className="card-info">
                     <h3>Total Sales</h3>
@@ -96,7 +97,7 @@ const Dashboard = () => {
 
                 <div className="card">
                   <div className="card-icon commission">
-                    <i className="fas fa-percentage"></i>
+                    <FiPercent aria-hidden="true" />
                   </div>
                   <div className="card-info">
                     <h3>Total Commission</h3>
@@ -106,7 +107,7 @@ const Dashboard = () => {
 
                 <div className="card">
                   <div className="card-icon arts">
-                    <i className="fas fa-palette"></i>
+                    <FiFeather aria-hidden="true" />
                   </div>
                   <div className="card-info">
                     <h3>Total Arts</h3>
@@ -116,7 +117,7 @@ const Dashboard = () => {
 
                 <div className="card">
                   <div className="card-icon transactions">
-                    <i className="fas fa-exchange-alt"></i>
+                    <FiRepeat aria-hidden="true" />
                   </div>
                   <div className="card-info">
                     <h3>Total Transactions</h3>
@@ -190,7 +191,7 @@ const Dashboard = () => {
             .main-content {
               flex: 1;
               margin-left: 250px;
-              background: #f8f9fa;
+              background: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
               min-height: 100vh;
               width: 70%;
             }
@@ -200,13 +201,13 @@ const Dashboard = () => {
             }
 
             h1 {
-              color: #333;
+              color: var(--ink);
               margin-bottom: 2rem;
               font-size: 1.8rem;
             }
 
             h2 {
-              color: #495057;
+              color: var(--ink);
               margin: 2rem 0 1rem;
               font-size: 1.4rem;
             }
@@ -219,12 +220,12 @@ const Dashboard = () => {
             }
 
             .card {
-              background: white;
-              border-radius: 8px;
+              background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+              border-radius: var(--r-control);
               padding: 1.5rem;
               display: flex;
               align-items: center;
-              box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+              box-shadow: var(--shadow-soft);
               transition: transform 0.3s ease;
             }
 
@@ -245,47 +246,47 @@ const Dashboard = () => {
             }
 
             .total-sales {
-              background: linear-gradient(45deg, #4caf50, #45a049);
+              background: var(--prism);
             }
 
             .commission {
-              background: linear-gradient(45deg, #2196f3, #1976d2);
+              background: linear-gradient(135deg, #1fb5d6, #4fd6b0);
             }
 
             .arts {
-              background: linear-gradient(45deg, #ff9800, #f57c00);
+              background: linear-gradient(135deg, #ffb36b, #ff7f9e);
             }
 
             .transactions {
-              background: linear-gradient(45deg, #9c27b0, #7b1fa2);
+              background: linear-gradient(135deg, #b48cff, #ff8ac4);
             }
 
             .card-info h3 {
               margin: 0;
               font-size: 1rem;
-              color: #6c757d;
+              color: var(--ink-soft);
             }
 
             .card-info p {
               margin: 0.5rem 0 0;
               font-size: 1.5rem;
               font-weight: 600;
-              color: #333;
+              color: var(--ink);
             }
 
             .chart-container {
-              background: white;
-              border-radius: 8px;
+              background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+              border-radius: var(--r-control);
               padding: 1.5rem;
               margin-bottom: 2rem;
-              box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+              box-shadow: var(--shadow-soft);
             }
 
             .recent-transactions {
-              background: white;
-              border-radius: 8px;
+              background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+              border-radius: var(--r-control);
               padding: 1.5rem;
-              box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+              box-shadow: var(--shadow-soft);
             }
 
             .transactions-table {
@@ -301,17 +302,17 @@ const Dashboard = () => {
             td {
               padding: 1rem;
               text-align: left;
-              border-bottom: 1px solid #eee;
+              border-bottom: 1px solid var(--line);
             }
 
             th {
-              background-color: #f8f9fa;
+              background-color: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
               font-weight: 600;
-              color: #495057;
+              color: var(--ink);
             }
 
             tr:hover {
-              background-color: #f8f9fa;
+              background-color: var(--glass-soft); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
             }
 
             .status-badge {
@@ -322,23 +323,23 @@ const Dashboard = () => {
             }
 
             .status-badge.completed {
-              background-color: #d4edda;
-              color: #155724;
+              background-color: var(--success-soft);
+              color: var(--success);
             }
 
             .status-badge.pending {
-              background-color: #fff3cd;
-              color: #856404;
+              background-color: var(--warn-soft);
+              color: var(--warn-ink);
             }
 
             .status-badge.failed {
-              background-color: #f8d7da;
-              color: #721c24;
+              background-color: var(--danger-soft);
+              color: var(--danger);
             }
 
             .no-data {
               text-align: center;
-              color: #6c757d;
+              color: var(--ink-soft);
               padding: 2rem;
             }
 

@@ -11,16 +11,16 @@ const CARD_ELEMENT_OPTIONS = {
     base: {
       fontSize: "16px",
       fontWeight: "500",
-      color: "#1F2937",
+      color: "var(--ink)",
       "::placeholder": {
-        color: "#6B7280",
+        color: "var(--ink-soft)",
       },
       ":-webkit-autofill": {
-        color: "#1F2937",
+        color: "var(--ink)",
       },
     },
     invalid: {
-      color: "#EF4444",
+      color: "var(--danger)",
       iconColor: "#EF4444",
     },
   },
@@ -145,7 +145,7 @@ const CheckoutForm = () => {
           </div>
 
           {/* Forms */}
-          <div className="bg-white shadow-xl rounded-2xl overflow-hidden">
+          <div className="glass shadow-xl rounded-2xl overflow-hidden">
             <div className="p-8">
               {step === 1 ? (
                 <form onSubmit={handleAmountSubmit} className="space-y-6">
@@ -179,7 +179,7 @@ const CheckoutForm = () => {
                   <div className="flex items-center justify-between">
                     <Link
                       to="/wallet"
-                      className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                      className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 glass hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                     >
                       Back to Wallet
                     </Link>
@@ -210,7 +210,7 @@ const CheckoutForm = () => {
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                      className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 glass hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                     >
                       Back
                     </button>
